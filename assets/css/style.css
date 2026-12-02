@@ -774,3 +774,132 @@ noscript .ns-box {
   a { color: #111; text-decoration: underline; }
   .badge, .pill { border: 1px solid #777; background: #fff !important; color: #111; }
 }
+
+/* ---------------- zone body map (step 1) ---------------- */
+.zone { cursor: pointer; }
+.zone .zone-part {
+  fill: #e7f1f5;
+  stroke: #c3d9e4; stroke-width: .9;
+  vector-effect: non-scaling-stroke;
+  transition: fill .15s ease, stroke .15s ease;
+}
+.zone:hover .zone-part,
+.zone:focus-visible .zone-part { fill: #d3ebe9; stroke: #7fb3c2; }
+.zone.is-on .zone-part { fill: rgba(56, 178, 163, .30); stroke: #4fa79c; stroke-width: 1.1; }
+.zone.is-on:hover .zone-part { fill: rgba(56, 178, 163, .44); }
+.zone:focus-visible { outline: none; }
+.zone:focus-visible .zone-part { stroke: var(--primary-dark); stroke-width: 1.8; }
+.zbadge { pointer-events: none; }
+.zbadge circle { fill: var(--mint); stroke: #fff; stroke-width: 1.6; }
+.zbadge text {
+  fill: #fff; font-size: 9.6px; font-weight: 800;
+  font-family: var(--font);
+}
+.zone-hint {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 8px 0 0; font-size: .78rem; color: var(--muted); text-align: center;
+}
+.zone-hint svg { flex: 0 0 auto; opacity: .8; }
+.zone-lines { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.zone-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: .8rem; }
+.zone-jump {
+  border: 1px solid #b9ddd7; background: #fff; color: #166d64;
+  border-radius: 999px; padding: 3px 10px; font-size: .76rem; font-weight: 800;
+  cursor: pointer; font-family: inherit;
+}
+.zone-jump:hover { background: var(--mint-soft); }
+.zone-tags { color: var(--ink-2); font-size: .76rem; line-height: 1.5; }
+
+/* ---------------- zoom-in detail panel (step 2) ---------------- */
+.zoom-overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(11, 42, 50, .42);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0;
+}
+.zoom-sheet {
+  width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -12px 40px rgba(11, 42, 50, .22);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  animation: zoomUp .22s ease;
+}
+@keyframes zoomUp { from { transform: translateY(18px); opacity: .6; } to { transform: none; opacity: 1; } }
+.zoom-head { display: flex; align-items: flex-start; gap: 10px; }
+.zoom-head-text { flex: 1 1 auto; min-width: 0; }
+.zoom-kicker {
+  display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .02em;
+  color: #17766c; background: var(--mint-soft); border-radius: 999px; padding: 2px 10px;
+}
+.zoom-head h2 { margin: 6px 0 0; font-size: 1.06rem; line-height: 1.35; color: var(--ink); }
+.zoom-close {
+  flex: 0 0 auto; font-size: 1.45rem; line-height: 1; color: var(--muted);
+}
+.zoom-tabs {
+  display: flex; gap: 6px; margin: 12px 0 4px;
+  background: #f0f7f9; border-radius: 999px; padding: 4px;
+}
+.zoom-tabs button {
+  flex: 1 1 0; min-height: 36px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--ink-2); font-size: .82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.zoom-tabs button.is-on { background: #fff; color: var(--primary-dark); box-shadow: var(--shadow-sm); }
+.zoom-now {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 32px; margin: 8px 0 4px; padding: 4px 12px;
+  border-radius: 999px; background: #f2fafb; border: 1px solid #dfeef3;
+  font-size: .8rem; font-weight: 700; color: #7c98a3;
+}
+.zoom-now.is-live { background: #e4f7f2; border-color: #bbe5da; color: #146c62; }
+.zoom-now .now-dot { width: 7px; height: 7px; border-radius: 50%; background: #bcd6de; }
+.zoom-now.is-live .now-dot { background: var(--mint); box-shadow: 0 0 0 3px rgba(56, 178, 163, .18); }
+.zoom-canvas { max-width: 300px; margin: 4px auto 0; }
+.zoom-svg { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: 40vh; touch-action: manipulation; }
+.zoom-svg .zshape {
+  fill: #e7f1f5; stroke: #c3d9e4; stroke-width: .9;
+  vector-effect: non-scaling-stroke; cursor: pointer;
+  transition: fill .15s ease, stroke .15s ease;
+}
+.zoom-svg .zbase path { fill: #f6fbfc; }
+.zoom-svg .zshape:hover { fill: #d3ebe9; stroke: #7fb3c2; }
+.zoom-svg .zshape:focus-visible { fill: #cfe9e6; stroke: var(--primary-dark); stroke-width: 1.7; outline: none; }
+.zoom-svg .zshape.is-on { fill: rgba(56, 178, 163, .40); stroke: #3f9d92; stroke-width: 1.2; }
+.zoom-svg .zshape.is-done { fill: rgba(56, 178, 163, .62); stroke: #1c8f83; stroke-width: 1.3; }
+.zoom-svg .zoutline, .zoom-svg .zline, .zoom-svg .zbase { pointer-events: none; }
+.zoom-svg .zoutline { fill: none; stroke: #a9c8d6; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.zoom-svg .zline { fill: none; stroke: #bdd4e0; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.zoom-lead { margin: 8px 2px 0; font-size: .78rem; color: var(--muted); text-align: center; line-height: 1.5; }
+.zoom-chips { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.zoom-chip-head { margin: 0 2px 8px; font-size: .78rem; font-weight: 800; color: var(--ink-2); }
+.zoom-chip-group + .zoom-chip-group { margin-top: 10px; }
+.zoom-chip-title { display: block; margin: 0 2px 6px; font-size: .72rem; font-weight: 800; color: #17766c; }
+.chip-zoom { font-size: .78rem; }
+.chip-zoom.is-done { border-color: #7fcdbf; background: var(--mint-soft); color: #12675e; }
+.zoom-foot {
+  position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px;
+  margin-top: 14px; padding-top: 10px; background: linear-gradient(180deg, rgba(255,255,255,.2), #fff 40%);
+}
+.zoom-count { flex: 1 1 auto; font-size: .8rem; font-weight: 700; color: var(--ink-2); }
+.zoom-foot .btn { flex: 0 0 auto; min-width: 132px; }
+
+@media (min-width: 720px) {
+  .zoom-overlay { align-items: center; padding: 24px; }
+  .zoom-sheet { border-radius: 22px; max-height: 90vh; }
+  .zoom-canvas { max-width: 320px; }
+  .zoom-svg { max-height: 42vh; }
+}
+
+@media print {
+  .zoom-overlay { display: none !important; }
+}
+.zoom-side-switch {
+  display: flex; gap: 6px; margin: 6px 0 0; justify-content: center;
+}
+.zoom-side-switch button {
+  min-height: 32px; padding: 4px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: #fff; color: var(--ink-2);
+  font-size: .78rem; font-weight: 700; font-family: inherit;
+}
+.zoom-side-switch button.is-on { background: var(--mint-soft); border-color: #7fcdbf; color: #12675e; }

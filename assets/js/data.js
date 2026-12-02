@@ -1,64 +1,155 @@
 /* SympTalk — data structure (text lives in i18n/*.js) */
 window.SYMPTALK = window.SYMPTALK || {};
 
-/* Body parts: id + patient side + list group.
-   Front: viewer-left = patient's right. 24 parts. */
-SYMPTALK.PARTS = {
+/* ---------------------------------------------------------------------------
+   Detail parts (70).  Each part is one tappable spot inside a zoom-in view.
+   group = which chip group it appears in and which body zone counts it.
+   side  = 'r' | 'l' | 'c' (centre parts are single and have no suffix).
+--------------------------------------------------------------------------- */
+SYMPTALK.DETAIL = [
+  /* head & neck — 16 */
+  { id: 'head_top', group: 'head_neck', side: 'c' },
+  { id: 'forehead', group: 'head_neck', side: 'c' },
+  { id: 'temple_r', group: 'head_neck', side: 'r' },
+  { id: 'temple_l', group: 'head_neck', side: 'l' },
+  { id: 'ear_r', group: 'head_neck', side: 'r' },
+  { id: 'ear_l', group: 'head_neck', side: 'l' },
+  { id: 'occiput', group: 'head_neck', side: 'c' },
+  { id: 'eye_r', group: 'head_neck', side: 'r' },
+  { id: 'eye_l', group: 'head_neck', side: 'l' },
+  { id: 'nose_sinus', group: 'head_neck', side: 'c' },
+  { id: 'cheek_r', group: 'head_neck', side: 'r' },
+  { id: 'cheek_l', group: 'head_neck', side: 'l' },
+  { id: 'mouth', group: 'head_neck', side: 'c' },
+  { id: 'jaw', group: 'head_neck', side: 'c' },
+  { id: 'throat', group: 'head_neck', side: 'c' },
+  { id: 'nape', group: 'head_neck', side: 'c' },
+
+  /* trunk, front — 10 */
+  { id: 'clavicle', group: 'trunk_front', side: 'c' },
+  { id: 'chest_r', group: 'trunk_front', side: 'r' },
+  { id: 'chest_l', group: 'trunk_front', side: 'l' },
+  { id: 'epigastrium', group: 'trunk_front', side: 'c' },
+  { id: 'upper_abdomen', group: 'trunk_front', side: 'c' },
+  { id: 'navel', group: 'trunk_front', side: 'c' },
+  { id: 'lower_abdomen', group: 'trunk_front', side: 'c' },
+  { id: 'flank_r', group: 'trunk_front', side: 'r' },
+  { id: 'flank_l', group: 'trunk_front', side: 'l' },
+  { id: 'pelvis', group: 'trunk_front', side: 'c' },
+
+  /* trunk, back — 6 */
+  { id: 'trapezius', group: 'trunk_back', side: 'c' },
+  { id: 'upper_back_r', group: 'trunk_back', side: 'r' },
+  { id: 'upper_back_l', group: 'trunk_back', side: 'l' },
+  { id: 'mid_back', group: 'trunk_back', side: 'c' },
+  { id: 'lower_back', group: 'trunk_back', side: 'c' },
+  { id: 'glutes', group: 'trunk_back', side: 'c' },
+
+  /* arms — 8 per side */
+  { id: 'shoulder_r', group: 'arm_r', side: 'r' },
+  { id: 'armpit_r', group: 'arm_r', side: 'r' },
+  { id: 'upper_arm_r', group: 'arm_r', side: 'r' },
+  { id: 'elbow_r', group: 'arm_r', side: 'r' },
+  { id: 'forearm_r', group: 'arm_r', side: 'r' },
+  { id: 'wrist_r', group: 'arm_r', side: 'r' },
+  { id: 'hand_r', group: 'arm_r', side: 'r' },
+  { id: 'fingers_r', group: 'arm_r', side: 'r' },
+
+  { id: 'shoulder_l', group: 'arm_l', side: 'l' },
+  { id: 'armpit_l', group: 'arm_l', side: 'l' },
+  { id: 'upper_arm_l', group: 'arm_l', side: 'l' },
+  { id: 'elbow_l', group: 'arm_l', side: 'l' },
+  { id: 'forearm_l', group: 'arm_l', side: 'l' },
+  { id: 'wrist_l', group: 'arm_l', side: 'l' },
+  { id: 'hand_l', group: 'arm_l', side: 'l' },
+  { id: 'fingers_l', group: 'arm_l', side: 'l' },
+
+  /* legs — 11 per side */
+  { id: 'hip_r', group: 'leg_r', side: 'r' },
+  { id: 'thigh_front_r', group: 'leg_r', side: 'r' },
+  { id: 'thigh_back_r', group: 'leg_r', side: 'r' },
+  { id: 'knee_front_r', group: 'leg_r', side: 'r' },
+  { id: 'knee_back_r', group: 'leg_r', side: 'r' },
+  { id: 'shin_r', group: 'leg_r', side: 'r' },
+  { id: 'calf_r', group: 'leg_r', side: 'r' },
+  { id: 'ankle_r', group: 'leg_r', side: 'r' },
+  { id: 'foot_r', group: 'leg_r', side: 'r' },
+  { id: 'heel_r', group: 'leg_r', side: 'r' },
+  { id: 'toes_r', group: 'leg_r', side: 'r' },
+
+  { id: 'hip_l', group: 'leg_l', side: 'l' },
+  { id: 'thigh_front_l', group: 'leg_l', side: 'l' },
+  { id: 'thigh_back_l', group: 'leg_l', side: 'l' },
+  { id: 'knee_front_l', group: 'leg_l', side: 'l' },
+  { id: 'knee_back_l', group: 'leg_l', side: 'l' },
+  { id: 'shin_l', group: 'leg_l', side: 'l' },
+  { id: 'calf_l', group: 'leg_l', side: 'l' },
+  { id: 'ankle_l', group: 'leg_l', side: 'l' },
+  { id: 'foot_l', group: 'leg_l', side: 'l' },
+  { id: 'heel_l', group: 'leg_l', side: 'l' },
+  { id: 'toes_l', group: 'leg_l', side: 'l' }
+];
+
+/* Order of the chip groups in the "pick from list" accordion. */
+SYMPTALK.PART_GROUPS = ['head_neck', 'trunk_front', 'trunk_back', 'arm_r', 'arm_l', 'leg_r', 'leg_l'];
+
+/* ---------------------------------------------------------------------------
+   Whole-body zones.  The body map (body-map.js) paints one <g class="zone">
+   per zone; tapping it opens the matching zoom-in view.
+     zoom / tab : which zoom view opens first
+     side       : 'r' | 'l' for the sided arm / leg views
+     parts      : detail parts counted in the zone badge
+--------------------------------------------------------------------------- */
+SYMPTALK.ZONES = {
   front: [
-    { id: 'head', side: 'center', group: 'head_neck' },
-    { id: 'face', side: 'center', group: 'head_neck' },
-    { id: 'neck', side: 'center', group: 'head_neck' },
-    { id: 'shoulder_r', side: 'right', group: 'arm' },
-    { id: 'shoulder_l', side: 'left', group: 'arm' },
-    { id: 'chest_r', side: 'right', group: 'trunk' },
-    { id: 'chest_l', side: 'left', group: 'trunk' },
-    { id: 'upper_abdomen', side: 'center', group: 'trunk' },
-    { id: 'lower_abdomen', side: 'center', group: 'trunk' },
-    { id: 'pelvis', side: 'center', group: 'trunk' },
-    { id: 'upper_arm_r', side: 'right', group: 'arm' },
-    { id: 'upper_arm_l', side: 'left', group: 'arm' },
-    { id: 'forearm_r', side: 'right', group: 'arm' },
-    { id: 'forearm_l', side: 'left', group: 'arm' },
-    { id: 'hand_r', side: 'right', group: 'arm' },
-    { id: 'hand_l', side: 'left', group: 'arm' },
-    { id: 'thigh_r', side: 'right', group: 'leg' },
-    { id: 'thigh_l', side: 'left', group: 'leg' },
-    { id: 'knee_r', side: 'right', group: 'leg' },
-    { id: 'knee_l', side: 'left', group: 'leg' },
-    { id: 'shin_r', side: 'right', group: 'leg' },
-    { id: 'shin_l', side: 'left', group: 'leg' },
-    { id: 'foot_r', side: 'right', group: 'leg' },
-    { id: 'foot_l', side: 'left', group: 'leg' }
+    { id: 'head_neck', zoom: 'head', tab: 'head_front', parts: 'head_neck' },
+    { id: 'trunk', zoom: 'trunk', tab: 'trunk_front', parts: 'trunk_front' },
+    { id: 'arm_r', zoom: 'arm', side: 'r', parts: 'arm_r' },
+    { id: 'arm_l', zoom: 'arm', side: 'l', parts: 'arm_l' },
+    { id: 'leg_r', zoom: 'leg', side: 'r', tab: 'leg_front', parts: 'leg_r' },
+    { id: 'leg_l', zoom: 'leg', side: 'l', tab: 'leg_front', parts: 'leg_l' }
   ],
   back: [
-    { id: 'back_head', side: 'center', group: 'head_neck' },
-    { id: 'back_neck', side: 'center', group: 'head_neck' },
-    { id: 'upper_back_r', side: 'right', group: 'back_core' },
-    { id: 'upper_back_l', side: 'left', group: 'back_core' },
-    { id: 'lower_back', side: 'center', group: 'back_core' },
-    { id: 'glutes', side: 'center', group: 'back_core' },
-    { id: 'back_upper_arm_r', side: 'right', group: 'arm' },
-    { id: 'back_upper_arm_l', side: 'left', group: 'arm' },
-    { id: 'back_forearm_r', side: 'right', group: 'arm' },
-    { id: 'back_forearm_l', side: 'left', group: 'arm' },
-    { id: 'back_hand_r', side: 'right', group: 'arm' },
-    { id: 'back_hand_l', side: 'left', group: 'arm' },
-    { id: 'hamstring_r', side: 'right', group: 'hips_legs' },
-    { id: 'hamstring_l', side: 'left', group: 'hips_legs' },
-    { id: 'back_knee_r', side: 'right', group: 'hips_legs' },
-    { id: 'back_knee_l', side: 'left', group: 'hips_legs' },
-    { id: 'calf_r', side: 'right', group: 'hips_legs' },
-    { id: 'calf_l', side: 'left', group: 'hips_legs' },
-    { id: 'heel_r', side: 'right', group: 'hips_legs' },
-    { id: 'heel_l', side: 'left', group: 'hips_legs' }
+    { id: 'head_neck', zoom: 'head', tab: 'head_back', parts: 'head_neck' },
+    { id: 'trunk', zoom: 'trunk', tab: 'trunk_back', parts: 'trunk_back' },
+    { id: 'arm_r', zoom: 'arm', side: 'r', parts: 'arm_r' },
+    { id: 'arm_l', zoom: 'arm', side: 'l', parts: 'arm_l' },
+    { id: 'leg_r', zoom: 'leg', side: 'r', tab: 'leg_back', parts: 'leg_r' },
+    { id: 'leg_l', zoom: 'leg', side: 'l', tab: 'leg_back', parts: 'leg_l' }
   ]
 };
 
-/* Order of the groups in the "pick from list" helper. */
-SYMPTALK.PART_GROUPS = {
-  front: ['head_neck', 'trunk', 'arm', 'leg'],
-  back: ['head_neck', 'back_core', 'arm', 'hips_legs']
+/* Zoom views: their tabs and the chip groups they show. */
+SYMPTALK.ZOOM_VIEWS = {
+  head: {
+    tabs: ['head_front', 'head_side', 'head_back'],
+    sided: false,
+    sideTab: 'head_side',
+    groups: ['head_neck']
+  },
+  trunk: {
+    tabs: ['trunk_front', 'trunk_back'],
+    sided: false,
+    groups: ['trunk_front', 'trunk_back']
+  },
+  arm: {
+    tabs: [],
+    sided: true,
+    groups: { r: ['arm_r'], l: ['arm_l'] }
+  },
+  leg: {
+    tabs: ['leg_front', 'leg_back'],
+    sided: true,
+    groups: { r: ['leg_r'], l: ['leg_l'] }
+  }
 };
+
+/* detail part id -> group */
+SYMPTALK.PART_GROUP = (function () {
+  var m = {};
+  SYMPTALK.DETAIL.forEach(function (p) { m[p.id] = p.group; });
+  return m;
+})();
 
 SYMPTALK.SENSATIONS = [
   'aching', 'sharp', 'burning', 'squeezing', 'stiffness', 'tightness',

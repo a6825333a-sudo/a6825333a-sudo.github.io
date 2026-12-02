@@ -21,7 +21,9 @@
     summaryLang: 'same',
     generatedAt: null,
     listOpen: false,
-    nowPart: null
+    nowPart: null,
+    zoom: null,          /* { zone, key, side, tab } while a zoom-in panel is open */
+    zoomNow: null
   };
 
   var ICON = {
@@ -34,6 +36,7 @@
     copy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
     image: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>',
     print: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg>',
+    zoom: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>',
     spark: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>'
   };
 
@@ -45,6 +48,29 @@
     });
   }
   function partName(id) { return t().parts[id] || id; }
+  function zoneName(id) { return (t().zones && t().zones[id]) || id; }
+  function zoomConfig(key) { return ST.ZOOM_VIEWS[key]; }
+  function groupParts(group) {
+    if (!group) return [];
+    return ST.DETAIL.filter(function (p) { return p.group === group; }).map(function (p) { return p.id; });
+  }
+  function zoneConfig(zoneId) {
+    var list = ST.ZONES[state.view] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === zoneId) return list[i];
+    return null;
+  }
+  function zoneCount(zone) {
+    return groupParts(zone.parts).filter(function (id) { return state.selected.indexOf(id) !== -1; }).length;
+  }
+  function zoomPartIds(z) {
+    var cfg = zoomConfig(z.key);
+    if (!cfg) return [];
+    if (cfg.sided) {
+      var list = cfg.groups[z.side || 'r'] || [];
+      return list.reduce(function (a, g) { return a.concat(groupParts(g)); }, []);
+    }
+    return cfg.groups.reduce(function (a, g) { return a.concat(groupParts(g)); }, []);
+  }
   function record(id) {
     if (!state.records[id]) {
       state.records[id] = {
@@ -133,28 +159,34 @@
       return '<button class="chip chip-part" data-act="toggle-part" data-part="' + id + '">' +
         esc(partName(id)) + '<span class="chip-x" aria-hidden="true">×</span></button>';
     }).join('');
-    var viewParts = (ST.PARTS[state.view] || []);
-    function pickChip(p) {
-      var on = state.selected.indexOf(p.id) !== -1;
-      var done = on && isDone(state.records[p.id]);
+    function pickChip(id) {
+      var on = state.selected.indexOf(id) !== -1;
+      var done = on && isDone(state.records[id]);
       return '<button class="part-pick' + (on ? ' is-on' : '') + (done ? ' is-done' : '') + '"' +
-        ' data-act="toggle-part" data-part="' + p.id + '" aria-pressed="' + on + '">' +
-        esc(partName(p.id)) + '</button>';
+        ' data-act="toggle-part" data-part="' + id + '" aria-pressed="' + on + '">' +
+        esc(partName(id)) + '</button>';
     }
-    var groupOrder = (ST.PART_GROUPS && ST.PART_GROUPS[state.view]) || [];
-    var listChips = groupOrder.map(function (g) {
-      var inGroup = viewParts.filter(function (p) { return p.group === g; });
-      if (!inGroup.length) return '';
+    var listChips = ST.PART_GROUPS.map(function (g) {
+      var ids = groupParts(g);
+      if (!ids.length) return '';
       var label = (T.partGroups && T.partGroups[g]) || '';
       return '<div class="pp-group">' +
         (label ? '<span class="pp-group-title">' + esc(label) + '</span>' : '') +
-        '<div class="part-pick-grid">' + inGroup.map(pickChip).join('') + '</div>' +
+        '<div class="part-pick-grid">' + ids.map(pickChip).join('') + '</div>' +
         '</div>';
     }).join('');
-    if (!listChips) listChips = '<div class="part-pick-grid">' + viewParts.map(pickChip).join('') + '</div>';
     var nowName = state.nowPart ? partName(state.nowPart) : T.body.hoverHint;
     var legendLeft = state.view === 'front' ? T.body.myRight : T.body.myLeft;
     var legendRight = state.view === 'front' ? T.body.myLeft : T.body.myRight;
+    var zones = ST.ZONES[state.view] || [];
+    var zoneChips = zones.map(function (z) {
+      var n = zoneCount(z);
+      if (!n) return '';
+      var parts = groupParts(z.parts).filter(function (id) { return state.selected.indexOf(id) !== -1; });
+      return '<div class="zone-line"><button class="zone-jump" data-act="open-zoom" data-zone="' + z.id + '">' +
+        esc(zoneName(z.id)) + '</button>' +
+        '<span class="zone-tags">' + parts.map(function (id) { return esc(partName(id)); }).join(' · ') + '</span></div>';
+    }).filter(Boolean).join('');
     return '<div class="wrap">' +
       '<div class="flow-top">' +
       '<button class="btn-icon" data-act="go-start" aria-label="' + esc(T.common.back) + '">' + ICON.back + '</button>' +
@@ -178,6 +210,7 @@
       '<div class="body-canvas">' + ST.buildBody(state.view) + '</div>' +
       '<div class="side-legend"><span>← ' + esc(legendLeft) + '</span><span>' + esc(legendRight) + ' →</span></div>' +
       '<p class="body-side-note">' + esc(state.view === 'front' ? T.body.sideNoteFront : T.body.sideNoteBack) + '</p>' +
+      '<p class="zone-hint">' + ICON.zoom + esc(T.zoom.zoneHint) + '</p>' +
       '<div class="part-list">' +
       '<button class="part-list-toggle" data-act="toggle-list" aria-expanded="' + (state.listOpen ? 'true' : 'false') + '" aria-controls="part-pick-list">' +
       '<span class="plt-label">' + esc(T.body.listToggle) + '</span>' +
@@ -193,7 +226,8 @@
       '<div class="selected-head"><h2>' + esc(T.body.selectedTitle) + '</h2>' +
       '<span class="count">' + esc(fmt(T.body.count, { n: state.selected.length })) + '</span></div>' +
       (state.selected.length
-        ? '<div class="chips">' + chips + '</div>'
+        ? (zoneChips ? '<div class="zone-lines">' + zoneChips + '</div>' : '') +
+          '<div class="chips">' + chips + '</div>'
         : '<div class="empty-note">' + esc(T.body.selectedEmpty) + '</div>') +
       '<div class="info-card neutral" style="margin-top:16px">' +
       '<h3>' + ICON.info + esc(T.body.tipTitle) + '</h3><p>' + esc(T.body.tipText) + '</p></div>' +
@@ -203,7 +237,76 @@
       '</div>' +
       '<div class="flow-bar"><button class="btn btn-primary" data-act="start-detail"' +
       (state.selected.length ? '' : ' disabled') + '>' + esc(T.body.next) + '</button></div>' +
-      '</div>';
+      '</div>' +
+      renderZoom();
+  }
+
+  /* ---------------- zoom-in detail panel ---------------- */
+
+  function zoomTitle(z) {
+    return fmt(t().zoom.title, { zone: zoneName(z.zone) });
+  }
+
+  function renderZoom() {
+    var z = state.zoom;
+    if (!z) return '';
+    var T = t();
+    var cfg = zoomConfig(z.key) || { tabs: [], sided: false, groups: [] };
+    var tab = z.tab || cfg.tabs[0] || z.key;
+    var sideSwitch = cfg.sideTab && tab === cfg.sideTab;
+    var side = sideSwitch ? (z.side || 'r') : (cfg.sided ? (z.side || 'r') : 'r');
+    var svg = ST.buildZoom(tab, side) || '';
+    var tabHtml = '';
+    if (cfg.tabs.length > 1) {
+      var tabLabel = { head_front: T.zoom.tabFront, head_side: T.zoom.tabSide, head_back: T.zoom.tabBack,
+        trunk_front: T.zoom.viewFront, trunk_back: T.zoom.viewBack,
+        leg_front: T.zoom.viewFront, leg_back: T.zoom.viewBack };
+      tabHtml = '<div class="zoom-tabs" role="tablist">' + cfg.tabs.map(function (k) {
+        return '<button role="tab" data-act="zoom-tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '"' +
+          ' class="' + (k === tab ? 'is-on' : '') + '">' + esc(tabLabel[k] || k) + '</button>';
+      }).join('') + '</div>';
+    }
+    if (sideSwitch) {
+      tabHtml += '<div class="zoom-side-switch" role="group">' +
+        '<button data-act="zoom-side" data-side="r" class="' + (side === 'r' ? 'is-on' : '') + '">' + esc(T.zoom.sideR) + '</button>' +
+        '<button data-act="zoom-side" data-side="l" class="' + (side === 'l' ? 'is-on' : '') + '">' + esc(T.zoom.sideL) + '</button>' +
+        '</div>';
+    }
+    var ids = zoomPartIds({ key: z.key, side: z.side });
+    var groups = [];
+    ids.forEach(function (id) {
+      var g = ST.PART_GROUP[id];
+      if (groups.indexOf(g) === -1) groups.push(g);
+    });
+    var chipBlocks = groups.map(function (g) {
+      return '<div class="zoom-chip-group">' +
+        '<span class="zoom-chip-title">' + esc((T.partGroups && T.partGroups[g]) || '') + '</span>' +
+        '<div class="chips">' + groupParts(g).map(function (id) {
+          var on = state.selected.indexOf(id) !== -1;
+          var done = on && isDone(state.records[id]);
+          return '<button class="chip chip-zoom' + (on ? ' is-on' : '') + (done ? ' is-done' : '') + '"' +
+            ' data-act="toggle-part" data-part="' + id + '" aria-pressed="' + on + '">' + esc(partName(id)) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    var count = ids.filter(function (id) { return state.selected.indexOf(id) !== -1; }).length;
+    var nowName = state.zoomNow ? partName(state.zoomNow) : T.zoom.nowHint;
+    return '<div class="zoom-overlay">' +
+      '<div class="zoom-sheet" role="dialog" aria-modal="true" aria-labelledby="zoom-title">' +
+      '<div class="zoom-head">' +
+      '<div class="zoom-head-text"><span class="zoom-kicker">' + esc(zoneName(z.zone)) + '</span>' +
+      '<h2 id="zoom-title">' + esc(zoomTitle(z)) + '</h2></div>' +
+      '<button class="btn-icon zoom-close" data-act="zoom-close" aria-label="' + esc(T.zoom.close) + '">×</button>' +
+      '</div>' +
+      tabHtml +
+      '<div class="zoom-now' + (state.zoomNow ? ' is-live' : '') + '" id="zoom-now" aria-live="polite">' +
+      '<span class="now-dot" aria-hidden="true"></span><span id="zoom-now-name">' + esc(nowName) + '</span></div>' +
+      '<div class="zoom-canvas">' + svg + '</div>' +
+      '<p class="zoom-lead">' + esc(T.zoom.lead) + '</p>' +
+      '<div class="zoom-chips"><p class="zoom-chip-head">' + esc(T.zoom.chipTitle) + '</p>' + chipBlocks + '</div>' +
+      '<div class="zoom-foot">' +
+      '<span class="zoom-count" id="zoom-count">' + esc(fmt(T.zoom.count, { n: count })) + '</span>' +
+      '<button class="btn btn-primary" data-act="zoom-done">' + esc(T.zoom.done) + '</button>' +
+      '</div></div></div>';
   }
 
   function partTabState(id) {
@@ -574,7 +677,7 @@
     app.innerHTML = '<section class="screen is-active' + (entering ? ' screen-enter' : '') +
       '" id="screen-' + state.screen + '">' + html + '</section>';
 
-    if (state.screen === 'body') decorateBody();
+    if (state.screen === 'body') { decorateBody(); decorateZoom(); }
     renderChrome();
     mountAds();
     if (!keepScroll) window.scrollTo(0, 0);
@@ -583,16 +686,41 @@
   function decorateBody() {
     var svg = document.querySelector('.body-svg');
     if (svg) svg.setAttribute('aria-label', t().body.title);
-    document.querySelectorAll('.region').forEach(function (el) {
-      var id = el.getAttribute('data-part');
-      el.setAttribute('aria-label', partName(id));
-      el.setAttribute('aria-pressed', state.selected.indexOf(id) !== -1 ? 'true' : 'false');
-      if (state.selected.indexOf(id) !== -1) {
-        el.classList.add('is-selected');
-        if (isDone(state.records[id])) el.classList.add('is-done');
-      }
+    document.querySelectorAll('.zone').forEach(function (el) {
+      var zid = el.getAttribute('data-zone');
+      var zc = zoneConfig(zid);
+      var n = zc ? zoneCount(zc) : 0;
+      el.setAttribute('aria-label', zoneName(zid) + (n ? ' · ' + fmt(t().body.count, { n: n }) : ''));
+      el.classList.toggle('is-on', n > 0);
     });
+    addZoneBadges(svg);
     wireBodyHover();
+  }
+
+  function addZoneBadges(svg) {
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('.zone').forEach(function (el) {
+      var zid = el.getAttribute('data-zone');
+      var zc = zoneConfig(zid);
+      var n = zc ? zoneCount(zc) : 0;
+      if (!n) return;
+      var b = el.getBBox();
+      var cx = b.x + b.width / 2;
+      var cy = b.y + Math.min(Math.max(b.height * 0.18, 12), 34);
+      var g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'zbadge');
+      g.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
+      g.setAttribute('aria-hidden', 'true');
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', '8.4');
+      var tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('dy', '3.4');
+      tx.textContent = String(n);
+      g.appendChild(c); g.appendChild(tx);
+      svg.appendChild(g);
+    });
   }
 
   function setNow(id) {
@@ -626,6 +754,58 @@
     }, { passive: true });
   }
 
+  function decorateZoom() {
+    var svg = document.querySelector('.zoom-svg');
+    if (!svg) return;
+    var sfx = svg.getAttribute('data-sfx') || '';
+    svg.querySelectorAll('.zshape').forEach(function (p) {
+      var id = p.getAttribute('data-part') || (p.getAttribute('data-base') + sfx);
+      p.setAttribute('data-part', id);
+      p.classList.add('zregion');
+      p.setAttribute('role', 'button');
+      p.setAttribute('tabindex', '0');
+      p.setAttribute('aria-label', partName(id));
+      var on = state.selected.indexOf(id) !== -1;
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        p.classList.add('is-on');
+        if (isDone(state.records[id])) p.classList.add('is-done');
+      }
+    });
+    wireZoomHover();
+  }
+
+  function wireZoomHover() {
+    var canvas = document.querySelector('.zoom-canvas');
+    if (!canvas || canvas.getAttribute('data-wired') === '1') return;
+    canvas.setAttribute('data-wired', '1');
+    function partOf(e) {
+      var el = e.target && e.target.closest ? e.target.closest('.zregion') : null;
+      return el ? el.getAttribute('data-part') : null;
+    }
+    canvas.addEventListener('pointerover', function (e) {
+      var id = partOf(e);
+      if (id) setZoomNow(id);
+    });
+    canvas.addEventListener('pointerleave', function () { setZoomNow(null); });
+    canvas.addEventListener('focusin', function (e) {
+      var id = partOf(e);
+      if (id) setZoomNow(id);
+    });
+    canvas.addEventListener('touchstart', function (e) {
+      var id = partOf(e);
+      if (id) setZoomNow(id);
+    }, { passive: true });
+  }
+
+  function setZoomNow(id) {
+    state.zoomNow = id || null;
+    var name = document.getElementById('zoom-now-name');
+    var box = document.getElementById('zoom-now');
+    if (name) name.textContent = state.zoomNow ? partName(state.zoomNow) : t().zoom.nowHint;
+    if (box) box.classList.toggle('is-live', !!state.zoomNow);
+  }
+
   function mountAds() {
     var el = document.querySelector('#app [data-ad]');
     if (el) ST.mountAd(el, state.lang, el.getAttribute('data-ad'));
@@ -641,9 +821,19 @@
   /* ---------------- actions ---------------- */
 
   function go(id) {
+    if (id !== 'body') { state.zoom = null; state.zoomNow = null; }
     state.screen = id;
     if (id === 'summary') state.generatedAt = new Date();
     render();
+  }
+
+  function togglePartUI(id) {
+    var sheet = document.querySelector('.zoom-sheet');
+    var top = sheet ? sheet.scrollTop : 0;
+    togglePart(id);
+    render(true);
+    var again = document.querySelector('.zoom-sheet');
+    if (again) again.scrollTop = top;
   }
 
   function togglePart(id) {
@@ -656,6 +846,32 @@
       state.selected.push(id);
       record(id);
     }
+  }
+
+  function openZoom(zoneId) {
+    var zc = zoneConfig(zoneId);
+    if (!zc) return;
+    var cfg = zoomConfig(zc.zoom);
+    state.zoom = {
+      zone: zoneId,
+      key: zc.zoom,
+      side: zc.side || null,
+      tab: zc.tab || (cfg && cfg.tabs[0]) || null
+    };
+    state.zoomNow = null;
+    state.nowPart = null;
+    render(true);
+    var sheet = document.querySelector('.zoom-sheet');
+    if (sheet) {
+      var btn = sheet.querySelector('.zoom-close');
+      if (btn) btn.focus({ preventScroll: true });
+    }
+  }
+
+  function closeZoom() {
+    state.zoom = null;
+    state.zoomNow = null;
+    render(true);
   }
 
   function startDetail() {
@@ -708,8 +924,19 @@
       state.nowPart = null;
       render(true);
     } else if (act === 'toggle-part') {
-      togglePart(el.getAttribute('data-part'));
-      render(true);
+      togglePartUI(el.getAttribute('data-part'));
+    } else if (act === 'open-zoom') {
+      openZoom(el.getAttribute('data-zone'));
+    } else if (act === 'zoom-side') {
+      if (state.zoom) {
+        state.zoom.side = el.getAttribute('data-side') === 'l' ? 'l' : 'r';
+        state.zoomNow = null;
+        render(true);
+      }
+    } else if (act === 'zoom-tab') {
+      if (state.zoom) { state.zoom.tab = el.getAttribute('data-tab'); state.zoomNow = null; render(true); }
+    } else if (act === 'zoom-close' || act === 'zoom-done') {
+      closeZoom();
     } else if (act === 'toggle-list') {
       state.listOpen = !state.listOpen;
       render(true);
@@ -816,25 +1043,45 @@
   /* ---------------- events ---------------- */
 
   document.addEventListener('click', function (e) {
+    var zpart = e.target.closest ? e.target.closest('.zregion') : null;
+    if (zpart && state.zoom) {
+      togglePartUI(zpart.getAttribute('data-part'));
+      return;
+    }
+    var zone = e.target.closest ? e.target.closest('.zone') : null;
+    if (zone && state.screen === 'body' && !state.zoom) {
+      openZoom(zone.getAttribute('data-zone'));
+      return;
+    }
     var actionEl = e.target.closest('[data-act]');
     if (actionEl) {
       e.preventDefault();
       handleAction(actionEl);
       return;
     }
-    var region = e.target.closest('.region');
-    if (region && state.screen === 'body') {
-      togglePart(region.getAttribute('data-part'));
-      render(true);
+    if (state.zoom && e.target.classList && e.target.classList.contains('zoom-overlay')) {
+      closeZoom();
     }
   });
 
   document.addEventListener('keydown', function (e) {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList &&
-        e.target.classList.contains('region') && state.screen === 'body') {
+    if (e.key === 'Escape' && state.zoom) {
       e.preventDefault();
-      togglePart(e.target.getAttribute('data-part'));
-      render(true);
+      closeZoom();
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && state.screen === 'body') {
+      if (e.target.classList.contains('zone')) {
+        e.preventDefault();
+        openZoom(e.target.getAttribute('data-zone'));
+        return;
+      }
+      if (e.target.classList.contains('zregion')) {
+        e.preventDefault();
+        togglePart(e.target.getAttribute('data-part'));
+        render(true);
+        return;
+      }
     }
     if (e.key === 'Enter' && e.target.id === 'custom-q-input') {
       e.preventDefault();

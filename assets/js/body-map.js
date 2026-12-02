@@ -70,14 +70,47 @@ window.SYMPTALK = window.SYMPTALK || {};
     back: ["M120 96 L120 238", "M120 248 L120 286", "M104.0 118.0 C102.0 136.0 99.0 160.0 96.0 178.0", "M136 118 C138 136 141 160 144 178", "M104.0 118.0 C93.0 128.0 87.0 150.0 96.0 178.0", "M136 118 C147 128 153 150 144 178", "M104.0 118.0 C98.0 110.0 92.0 108.0 86.0 107.0", "M136 118 C142 110 148 108 154 107", "M112.0 96.0 C104.0 106.0 96.0 112.0 86.0 116.0", "M128 96 C136 106 144 112 154 116", "M77.0 158.0 C83.0 171.0 91.0 179.0 101.0 183.0", "M163 158 C157 171 149 179 139 183", "M100.0 300.0 C98.0 320.0 97.0 340.0 98.0 356.0", "M140 300 C142 320 143 340 142 356", "M86.6 380.0 C94.0 383.0 104.0 383.0 112.0 380.0", "M153.4 380 C146 383 136 383 128 380", "M98.0 400.0 C96.0 420.0 96.0 440.0 98.0 458.0", "M142 400 C144 420 144 440 142 458", "M102.0 470.0 L102.0 494.0", "M138 470 L138 494", "M100.2 39.6 C97.8 43.2 97.8 49.8 100.2 53.4", "M139.8 39.6 C142.2 43.2 142.2 49.8 139.8 53.4"]
   };
 
+  /* which big zone each body-map region belongs to */
+  var ZONE_OF = {
+    front: {
+      head: 'head_neck', face: 'head_neck', neck: 'head_neck',
+      chest_r: 'trunk', chest_l: 'trunk', upper_abdomen: 'trunk',
+      lower_abdomen: 'trunk', pelvis: 'trunk',
+      shoulder_r: 'arm_r', upper_arm_r: 'arm_r', forearm_r: 'arm_r', hand_r: 'arm_r',
+      shoulder_l: 'arm_l', upper_arm_l: 'arm_l', forearm_l: 'arm_l', hand_l: 'arm_l',
+      thigh_r: 'leg_r', knee_r: 'leg_r', shin_r: 'leg_r', foot_r: 'leg_r',
+      thigh_l: 'leg_l', knee_l: 'leg_l', shin_l: 'leg_l', foot_l: 'leg_l'
+    },
+    back: {
+      back_head: 'head_neck', back_neck: 'head_neck',
+      upper_back_r: 'trunk', upper_back_l: 'trunk', lower_back: 'trunk', glutes: 'trunk',
+      back_upper_arm_r: 'arm_r', back_forearm_r: 'arm_r', back_hand_r: 'arm_r',
+      back_upper_arm_l: 'arm_l', back_forearm_l: 'arm_l', back_hand_l: 'arm_l',
+      hamstring_r: 'leg_r', back_knee_r: 'leg_r', calf_r: 'leg_r', heel_r: 'leg_r',
+      hamstring_l: 'leg_l', back_knee_l: 'leg_l', calf_l: 'leg_l', heel_l: 'leg_l'
+    }
+  };
+  var ZONE_ORDER = ['head_neck', 'trunk', 'arm_r', 'arm_l', 'leg_r', 'leg_l'];
+
   function build(view) {
     var isBack = view === 'back';
     var list = isBack ? BACK : FRONT;
-    var regions = list.map(function (item) {
-      var shape = '<path d="' + item[1] + '"/>';
-      if (item[2]) shape = '<g transform="translate(240,0) scale(-1,1)">' + shape + '</g>';
-      return '<g class="region" data-part="' + item[0] + '" role="button" tabindex="0" ' +
-        'aria-pressed="false" clip-path="url(#' + CLIP_ID + ')">' + shape + '</g>';
+    var zoneOf = ZONE_OF[isBack ? 'back' : 'front'];
+    var groups = {};
+    list.forEach(function (item) {
+      var z = zoneOf[item[0]] || 'trunk';
+      (groups[z] = groups[z] || []).push(item);
+    });
+    var zones = ZONE_ORDER.map(function (z) {
+      var items = groups[z];
+      if (!items) return '';
+      var shapes = items.map(function (item) {
+        var shape = '<path class="zone-part" data-part="' + item[0] + '" d="' + item[1] + '"/>';
+        if (item[2]) shape = '<g transform="translate(240,0) scale(-1,1)">' + shape + '</g>';
+        return shape;
+      }).join('');
+      return '<g class="zone" data-zone="' + z + '" role="button" tabindex="0">' +
+        '<g clip-path="url(#' + CLIP_ID + ')">' + shapes + '</g></g>';
     }).join('');
     var detail = (DETAIL[isBack ? 'back' : 'front'] || []).map(function (d) {
       return '<path class="body-detail-line" d="' + d + '"/>';
@@ -86,7 +119,7 @@ window.SYMPTALK = window.SYMPTALK || {};
       'role="group">' +
       '<defs><clipPath id="' + CLIP_ID + '"><path d="' + OUTLINE + '"/></clipPath></defs>' +
       '<g class="body-base" aria-hidden="true"><path d="' + OUTLINE + '"/></g>' +
-      '<g class="body-regions">' + regions + '</g>' +
+      '<g class="body-regions">' + zones + '</g>' +
       '<path class="body-outline" aria-hidden="true" d="' + OUTLINE + '"/>' +
       '<g class="body-detail" aria-hidden="true">' + detail + '</g></svg>';
   }
