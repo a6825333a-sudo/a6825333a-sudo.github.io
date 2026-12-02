@@ -1,0 +1,4 @@
+# SympTalk — ads.txt
+# Replace pub-XXXXXXXXXXXXXXXX with your own AdSense publisher ID
+# (AdSense → 계정 → 게시자 ID). Keep this file at the site root.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
