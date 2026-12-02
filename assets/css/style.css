@@ -346,6 +346,13 @@ img, svg { max-width: 100%; }
 .part-pick-wrap[hidden] { display: none; }
 .part-pick-note { font-size: .76rem; color: var(--muted); margin: 8px 2px; line-height: 1.5; }
 .part-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.part-pick-groups { margin-top: 2px; }
+.pp-group { margin-bottom: 10px; }
+.pp-group:last-child { margin-bottom: 2px; }
+.pp-group-title {
+  display: block; font-size: .71rem; font-weight: 800; letter-spacing: .03em;
+  color: #7c98a3; margin: 9px 2px 5px;
+}
 @media (min-width: 520px) { .part-pick-grid { grid-template-columns: repeat(3, 1fr); } }
 .part-pick {
   min-height: 42px; padding: 7px 10px; border-radius: 10px;
@@ -364,7 +371,7 @@ img, svg { max-width: 100%; }
 }
 .region path {
   fill: #e7f1f5;
-  stroke: #cfdfe8; stroke-width: .85;
+  stroke: #c3d9e4; stroke-width: .9;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
   transition: fill .15s ease, stroke .15s ease;

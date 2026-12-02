@@ -1,37 +1,63 @@
 /* SympTalk — data structure (text lives in i18n/*.js) */
 window.SYMPTALK = window.SYMPTALK || {};
 
-/* Body parts: id + patient side. Front: viewer-left = patient's right. */
+/* Body parts: id + patient side + list group.
+   Front: viewer-left = patient's right. 24 parts. */
 SYMPTALK.PARTS = {
   front: [
-    { id: 'head', side: 'center' },
-    { id: 'face', side: 'center' },
-    { id: 'neck', side: 'center' },
-    { id: 'shoulder_r', side: 'right' },
-    { id: 'shoulder_l', side: 'left' },
-    { id: 'chest_r', side: 'right' },
-    { id: 'chest_l', side: 'left' },
-    { id: 'abdomen', side: 'center' },
-    { id: 'pelvis', side: 'center' },
-    { id: 'arm_r', side: 'right' },
-    { id: 'arm_l', side: 'left' },
-    { id: 'leg_r', side: 'right' },
-    { id: 'leg_l', side: 'left' }
+    { id: 'head', side: 'center', group: 'head_neck' },
+    { id: 'face', side: 'center', group: 'head_neck' },
+    { id: 'neck', side: 'center', group: 'head_neck' },
+    { id: 'shoulder_r', side: 'right', group: 'arm' },
+    { id: 'shoulder_l', side: 'left', group: 'arm' },
+    { id: 'chest_r', side: 'right', group: 'trunk' },
+    { id: 'chest_l', side: 'left', group: 'trunk' },
+    { id: 'upper_abdomen', side: 'center', group: 'trunk' },
+    { id: 'lower_abdomen', side: 'center', group: 'trunk' },
+    { id: 'pelvis', side: 'center', group: 'trunk' },
+    { id: 'upper_arm_r', side: 'right', group: 'arm' },
+    { id: 'upper_arm_l', side: 'left', group: 'arm' },
+    { id: 'forearm_r', side: 'right', group: 'arm' },
+    { id: 'forearm_l', side: 'left', group: 'arm' },
+    { id: 'hand_r', side: 'right', group: 'arm' },
+    { id: 'hand_l', side: 'left', group: 'arm' },
+    { id: 'thigh_r', side: 'right', group: 'leg' },
+    { id: 'thigh_l', side: 'left', group: 'leg' },
+    { id: 'knee_r', side: 'right', group: 'leg' },
+    { id: 'knee_l', side: 'left', group: 'leg' },
+    { id: 'shin_r', side: 'right', group: 'leg' },
+    { id: 'shin_l', side: 'left', group: 'leg' },
+    { id: 'foot_r', side: 'right', group: 'leg' },
+    { id: 'foot_l', side: 'left', group: 'leg' }
   ],
   back: [
-    { id: 'head_back', side: 'center' },
-    { id: 'neck_back', side: 'center' },
-    { id: 'shoulder_r_back', side: 'right' },
-    { id: 'shoulder_l_back', side: 'left' },
-    { id: 'upperback_r', side: 'right' },
-    { id: 'upperback_l', side: 'left' },
-    { id: 'lowback', side: 'center' },
-    { id: 'hips', side: 'center' },
-    { id: 'arm_r_back', side: 'right' },
-    { id: 'arm_l_back', side: 'left' },
-    { id: 'leg_r_back', side: 'right' },
-    { id: 'leg_l_back', side: 'left' }
+    { id: 'back_head', side: 'center', group: 'head_neck' },
+    { id: 'back_neck', side: 'center', group: 'head_neck' },
+    { id: 'upper_back_r', side: 'right', group: 'back_core' },
+    { id: 'upper_back_l', side: 'left', group: 'back_core' },
+    { id: 'lower_back', side: 'center', group: 'back_core' },
+    { id: 'glutes', side: 'center', group: 'back_core' },
+    { id: 'back_upper_arm_r', side: 'right', group: 'arm' },
+    { id: 'back_upper_arm_l', side: 'left', group: 'arm' },
+    { id: 'back_forearm_r', side: 'right', group: 'arm' },
+    { id: 'back_forearm_l', side: 'left', group: 'arm' },
+    { id: 'back_hand_r', side: 'right', group: 'arm' },
+    { id: 'back_hand_l', side: 'left', group: 'arm' },
+    { id: 'hamstring_r', side: 'right', group: 'hips_legs' },
+    { id: 'hamstring_l', side: 'left', group: 'hips_legs' },
+    { id: 'back_knee_r', side: 'right', group: 'hips_legs' },
+    { id: 'back_knee_l', side: 'left', group: 'hips_legs' },
+    { id: 'calf_r', side: 'right', group: 'hips_legs' },
+    { id: 'calf_l', side: 'left', group: 'hips_legs' },
+    { id: 'heel_r', side: 'right', group: 'hips_legs' },
+    { id: 'heel_l', side: 'left', group: 'hips_legs' }
   ]
+};
+
+/* Order of the groups in the "pick from list" helper. */
+SYMPTALK.PART_GROUPS = {
+  front: ['head_neck', 'trunk', 'arm', 'leg'],
+  back: ['head_neck', 'back_core', 'arm', 'hips_legs']
 };
 
 SYMPTALK.SENSATIONS = [

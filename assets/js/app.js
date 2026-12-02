@@ -134,13 +134,24 @@
         esc(partName(id)) + '<span class="chip-x" aria-hidden="true">×</span></button>';
     }).join('');
     var viewParts = (ST.PARTS[state.view] || []);
-    var listChips = viewParts.map(function (p) {
+    function pickChip(p) {
       var on = state.selected.indexOf(p.id) !== -1;
       var done = on && isDone(state.records[p.id]);
       return '<button class="part-pick' + (on ? ' is-on' : '') + (done ? ' is-done' : '') + '"' +
         ' data-act="toggle-part" data-part="' + p.id + '" aria-pressed="' + on + '">' +
         esc(partName(p.id)) + '</button>';
+    }
+    var groupOrder = (ST.PART_GROUPS && ST.PART_GROUPS[state.view]) || [];
+    var listChips = groupOrder.map(function (g) {
+      var inGroup = viewParts.filter(function (p) { return p.group === g; });
+      if (!inGroup.length) return '';
+      var label = (T.partGroups && T.partGroups[g]) || '';
+      return '<div class="pp-group">' +
+        (label ? '<span class="pp-group-title">' + esc(label) + '</span>' : '') +
+        '<div class="part-pick-grid">' + inGroup.map(pickChip).join('') + '</div>' +
+        '</div>';
     }).join('');
+    if (!listChips) listChips = '<div class="part-pick-grid">' + viewParts.map(pickChip).join('') + '</div>';
     var nowName = state.nowPart ? partName(state.nowPart) : T.body.hoverHint;
     var legendLeft = state.view === 'front' ? T.body.myRight : T.body.myLeft;
     var legendRight = state.view === 'front' ? T.body.myLeft : T.body.myRight;
@@ -173,7 +184,7 @@
       '<span class="plt-caret" aria-hidden="true">' + (state.listOpen ? '⌃' : '⌄') + '</span></button>' +
       '<div class="part-pick-wrap" id="part-pick-list"' + (state.listOpen ? '' : ' hidden') + '>' +
       '<p class="part-pick-note">' + esc(T.body.listNote) + '</p>' +
-      '<div class="part-pick-grid">' + listChips + '</div>' +
+      '<div class="part-pick-groups">' + listChips + '</div>' +
       '</div></div>' +
       '</div>' +
       '<p class="body-hint">' + esc(T.body.tapHint) + '</p>' +
