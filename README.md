@@ -207,7 +207,8 @@ google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 ## 8. 수정할 때 참고
 
 - **감각 표현을 추가/삭제**하려면: `assets/js/data.js`의 `SENSATIONS`에 ID를 추가하고, `assets/js/i18n/ko|en|zh|es.js`의 `sensations`에 같은 ID로 이름·설명을 넣으면 됩니다.
-- **부위를 추가**하려면: `data.js`의 `PARTS`에 ID/좌우 정보를 넣고, `i18n/*.js`의 `parts`에 이름을 추가한 뒤, `body-map.js`에 도형(path)을 추가하면 됩니다.
+- **부위를 추가**하려면: `data.js`의 `PARTS`에 ID/좌우 정보를 넣고, `i18n/*.js`의 `parts`에 이름을 추가한 뒤, `body-map.js`에 부위 도형(path)을 추가하면 됩니다.
+- **인체 그림 모양**은 `../symptalk-build/build_body.py`의 랜드마크 좌표를 고치고 `python3 build_body.py`로 `assets/js/body-map.js`를 다시 만들면 됩니다. 실루엣은 하나의 연속 path, 부위는 그 path로 클립되는 도형입니다. (`../symptalk-build/preview.html`로 크게 렌더해 확인)
 - **문구 수정**은 `assets/js/i18n/*.js`만 고치면 4개 국어가 함께 바뀝니다. (법적 페이지 본문도 같은 파일에 있습니다)
 - 디자인 색상은 `assets/css/style.css` 맨 위 `:root` 변수에서 한 번에 바꿀 수 있습니다.
 
