@@ -678,6 +678,7 @@
       '" id="screen-' + state.screen + '">' + html + '</section>';
 
     if (state.screen === 'body') { decorateBody(); decorateZoom(); }
+    document.documentElement.classList.toggle('zoom-open', !!state.zoom);
     renderChrome();
     mountAds();
     if (!keepScroll) window.scrollTo(0, 0);
@@ -1035,6 +1036,8 @@
       state.generatedAt = null;
       state.listOpen = false;
       state.nowPart = null;
+      state.zoom = null;
+      state.zoomNow = null;
       state.screen = 'start';
       render();
     }
