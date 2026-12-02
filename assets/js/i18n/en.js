@@ -502,7 +502,7 @@ window.I18N.en = {
           h: 'Contact',
           p: [
             'For feedback or bug reports, email us.',
-            'Email: hello@symptalk.app'
+            'Email: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -576,7 +576,7 @@ window.I18N.en = {
           h: '10. Contact',
           p: [
             'For privacy questions, email us.',
-            'Email: hello@symptalk.app'
+            'Email: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -644,7 +644,7 @@ window.I18N.en = {
           h: '10. Changes and contact',
           p: [
             'We may update these terms, and changes take effect when posted on this page.',
-            'Contact: hello@symptalk.app'
+            'Contact: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -688,7 +688,7 @@ window.I18N.en = {
         },
         {
           h: '7. Contact',
-          p: ['Questions about this disclaimer can be sent to hello@symptalk.app.']
+          p: ['Questions about this disclaimer can be sent to symptalk.official@gmail.com.']
         }
       ]
     }

@@ -22,12 +22,14 @@ symptalk/
 ├── privacy.html             개인정보처리방침 (AdSense 쿠키 안내 포함)
 ├── terms.html               이용약관
 ├── disclaimer.html          의료 면책 고지
-├── ads.txt                  AdSense 게시자 확인 파일 (placeholder)
+├── ads.txt                  AdSense 게시자 확인 파일 (게시자 ID 발급 전까지 레코드 보류)
 ├── robots.txt               검색 로봇 안내 (배포 도메인 반영됨)
 ├── sitemap.xml              사이트맵 (배포 도메인 반영됨)
+├── tools/make_og_card.py    OG 공유 카드(1200×630) 생성 스크립트
 ├── assets/
 │   ├── css/style.css        전체 디자인 + 인쇄(@media print) 스타일
 │   ├── img/favicon.svg      파비콘
+│   ├── img/og-card.png      SNS 공유 카드 (1200×630, og:image·twitter:image)
 │   └── js/
 │       ├── data.js          부위·감각·선택지 데이터 (ID만)
 │       ├── i18n/ko|en|zh|es.js   4개 국어 문구 + 법적 페이지 본문
@@ -102,11 +104,13 @@ SYMPTALK.ADS = {
 };
 ```
 
-- 지금은 `ca-pub-XXXXXXXXXXXXXXXX` 로 되어 있어서 **광고 자리에 점선 안내 박스**만 보입니다. (미리보기용)
+- 지금은 `client` 가 빈 문자열이라 **광고 자리에 점선 안내 박스**만 보이고, Google 스크립트는 전혀 로드되지 않습니다. (미리보기용)
 - 실제 ID를 넣으면 `adsbygoogle.js` 스크립트가 자동으로 로드되고 광고가 표시됩니다.
 - 광고 단위 ID는 AdSense → **광고 → 광고 단위별** 에서 새로 만들면 확인할 수 있습니다. (숫자 10자리)
 
 ### 4-2. `ads.txt` 도 같이 바꿔 주세요
+
+`ads.txt`에는 자리표시자 레코드가 **주석으로 보류**되어 있습니다. 게시자 ID를 받은 뒤 주석을 풀고 아래 한 줄만 남기면 됩니다.
 
 ```
 google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
@@ -144,7 +148,9 @@ google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 |---|---|---|
 | ~~`YOUR_DOMAIN`~~ | `index.html`, `about.html`, `privacy.html`, `terms.html`, `disclaimer.html`의 `<link rel="canonical">`, `og:url` | **반영 완료** — `https://a6825333a-sudo.github.io/` |
 | ~~`YOUR_DOMAIN`~~ | `robots.txt`, `sitemap.xml` | **반영 완료** — `https://a6825333a-sudo.github.io/sitemap.xml` |
-| `hello@symptalk.app` | `assets/js/i18n/*.js` 안의 문의 이메일 | 실제 운영 이메일로 교체 |
+| ~~OG 이미지 없음~~ | `assets/img/og-card.png` (1200×630) + 6개 페이지 `og:image`·`twitter:image` | **반영 완료** — `tools/make_og_card.py`로 재생성 |
+| ~~구글 서치콘솔 확인~~ | `index.html` `<head>`의 `google-site-verification` | **반영 완료** — 소유권 확인 메타태그 삽입 |
+| ~~`hello@symptalk.app`~~ | `assets/js/i18n/*.js`, 법적 페이지 HTML, 푸터 | **반영 완료** — `symptalk.official@gmail.com` (Google 공식 서비스 계정) |
 | AdSense ID | `assets/js/ads.js`, `ads.txt` | 위 4번 항목 참고 |
 
 > 커스텀 도메인을 연결하면 위 `a6825333a-sudo.github.io` 주소도 함께 바꿔 주세요.

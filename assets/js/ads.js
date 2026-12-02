@@ -1,20 +1,22 @@
 /* SympTalk — Google AdSense slots
    ------------------------------------------------------------------
-   To go live, replace the publisher ID below with your own
-   (AdSense → 계정 → 게시자 ID, looks like ca-pub-1234567890123456)
-   and each slot ID with the ad-unit ID (숫자 10자리).
-   While the placeholder is unchanged, a neutral preview box is shown
-   instead of loading any Google script.
+   애드센스 승인 전에는 게시자 ID를 비워 두는 것이 안전합니다.
+   client가 빈 값이면 Google 스크립트를 전혀 불러오지 않고,
+   광고 자리에는 중립적인 미리보기 박스만 표시됩니다.
+
+   승인 후 채울 값:
+   - client: AdSense → 계정 → 게시자 ID (ca-pub-1234567890123456 형식)
+   - slots: 광고 단위 ID (숫자 10자리) — start / summary / about / guide
    ------------------------------------------------------------------ */
 window.SYMPTALK = window.SYMPTALK || {};
 
 SYMPTALK.ADS = {
-  client: 'ca-pub-XXXXXXXXXXXXXXXX',
+  client: '',
   slots: {
-    start: '0000000000',
-    summary: '0000000000',
-    about: '0000000000',
-    guide: '0000000000'
+    start: '',
+    summary: '',
+    about: '',
+    guide: ''
   }
 };
 

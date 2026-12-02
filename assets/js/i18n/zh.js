@@ -502,7 +502,7 @@ window.I18N.zh = {
           h: '联系我们',
           p: [
             '欢迎通过以下邮箱提出改进建议或报告问题。',
-            '邮箱：hello@symptalk.app'
+            '邮箱：symptalk.official@gmail.com'
           ]
         }
       ]
@@ -560,7 +560,7 @@ window.I18N.zh = {
         },
         {
           h: '10. 联系我们',
-          p: ['有关个人信息处理的咨询，请发送邮件至：', '邮箱：hello@symptalk.app']
+          p: ['有关个人信息处理的咨询，请发送邮件至：', '邮箱：symptalk.official@gmail.com']
         }
       ]
     },
@@ -623,7 +623,7 @@ window.I18N.zh = {
         },
         {
           h: '10. 条款变更与联系',
-          p: ['运营者可以变更本条款，变更后的条款在本页面公布后生效。', '联系邮箱：hello@symptalk.app']
+          p: ['运营者可以变更本条款，变更后的条款在本页面公布后生效。', '联系邮箱：symptalk.official@gmail.com']
         }
       ]
     },
@@ -664,7 +664,7 @@ window.I18N.zh = {
         },
         {
           h: '7. 联系我们',
-          p: ['有关本免责声明的咨询，请发送邮件至 hello@symptalk.app。']
+          p: ['有关本免责声明的咨询，请发送邮件至 symptalk.official@gmail.com。']
         }
       ]
     }

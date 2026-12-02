@@ -502,7 +502,7 @@ window.I18N.ko = {
           h: '문의',
           p: [
             '서비스 개선 의견이나 오류 제보는 아래 이메일로 보내 주세요.',
-            '이메일: hello@symptalk.app'
+            '이메일: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -576,7 +576,7 @@ window.I18N.ko = {
           h: '10. 문의',
           p: [
             '개인정보 처리에 관한 문의는 아래 이메일로 보내 주세요.',
-            '이메일: hello@symptalk.app'
+            '이메일: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -644,7 +644,7 @@ window.I18N.ko = {
           h: '10. 약관의 변경 및 문의',
           p: [
             '운영자는 약관을 변경할 수 있으며, 변경된 약관은 이 페이지에 게시하는 방법으로 효력이 발생합니다.',
-            '문의: hello@symptalk.app'
+            '문의: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -688,7 +688,7 @@ window.I18N.ko = {
         },
         {
           h: '7. 문의',
-          p: ['의료 면책 고지에 관한 문의는 hello@symptalk.app으로 보내 주세요.']
+          p: ['의료 면책 고지에 관한 문의는 symptalk.official@gmail.com으로 보내 주세요.']
         }
       ]
     }

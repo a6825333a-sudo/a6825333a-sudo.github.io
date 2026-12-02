@@ -502,7 +502,7 @@ window.I18N.es = {
           h: 'Contacto',
           p: [
             'Para sugerencias o informes de errores, escríbenos.',
-            'Correo: hello@symptalk.app'
+            'Correo: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -576,7 +576,7 @@ window.I18N.es = {
           h: '10. Contacto',
           p: [
             'Para consultas sobre privacidad, escríbenos.',
-            'Correo: hello@symptalk.app'
+            'Correo: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -644,7 +644,7 @@ window.I18N.es = {
           h: '10. Cambios y contacto',
           p: [
             'Podemos actualizar estos términos y los cambios entrarán en vigor al publicarse en esta página.',
-            'Contacto: hello@symptalk.app'
+            'Contacto: symptalk.official@gmail.com'
           ]
         }
       ]
@@ -688,7 +688,7 @@ window.I18N.es = {
         },
         {
           h: '7. Contacto',
-          p: ['Las consultas sobre este aviso pueden enviarse a hello@symptalk.app.']
+          p: ['Las consultas sobre este aviso pueden enviarse a symptalk.official@gmail.com.']
         }
       ]
     }
