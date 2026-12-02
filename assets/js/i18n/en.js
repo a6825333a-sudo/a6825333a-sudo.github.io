@@ -19,6 +19,7 @@ window.I18N.en = {
     privacy: 'Privacy',
     terms: 'Terms',
     disclaimer: 'Medical disclaimer',
+    guide: 'Visit guide',
     lang: 'Language',
     menu: 'Menu'
   },
@@ -61,7 +62,10 @@ window.I18N.en = {
     emergencyTitle: 'Emergencies need the ER, not this app',
     emergency: 'For emergencies such as difficulty breathing, chest pain, or loss of consciousness, do not use this app — call 911 or go to the nearest emergency room.',
     emergencyNumbers: 'Korea 119 · US 911 · China 120 · Spain/EU 112',
-    startNote: 'About 3 minutes. Everything is a choice, and you can stop anytime.'
+    startNote: 'About 3 minutes. Everything is a choice, and you can stop anytime.',
+    guideTitle: 'Visit preparation guide',
+    guideText: 'Tips for describing symptoms, words for pain, using the summary abroad, and FAQs.',
+    guideCta: 'Read the guide',
   },
   body: {
     title: 'Where does it feel uncomfortable?',
@@ -75,6 +79,9 @@ window.I18N.en = {
     tipTitle: 'Each area has its own note',
     tipText: 'Even with several areas, sensation, intensity and timing are saved per area. Completed areas turn green.',
     tapHint: 'Tap the body map to choose an area',
+    hoverHint: 'Hover or touch the body to see the area name',
+    listToggle: 'Choose from the area list',
+    listNote: 'If tapping the drawing is hard, pick the same areas from this list.',
     selectedTitle: 'Selected areas',
     selectedEmpty: 'No area selected yet. Tap the body map.',
     next: 'Note the selected areas',
@@ -265,6 +272,106 @@ window.I18N.en = {
     note: 'Add your AdSense publisher ID and an ad will appear here.'
   },
   docs: {
+    guide: {
+      "title": "Visit preparation guide",
+      "updated": "Effective: December 2, 2026",
+      "intro": "Writing down your symptoms beforehand helps you use a short appointment well. This page covers what to prepare before a visit, how words for pain differ, how to use a multilingual summary abroad, and answers to common questions. SympTalk is not a diagnostic tool and nothing here replaces medical advice.",
+      "sections": [
+        {
+          "h": "1. Five tips for describing symptoms to a doctor",
+          "p": [
+            "If \"where does it hurt, and how?\" once left you stuck, preparing these five things makes the conversation much easier."
+          ],
+          "ul": [
+            "Note when it started. Saying \"since Tuesday evening\", with a date and time, helps your clinician follow the course.",
+            "Point to the area on a body map. If several areas hurt, record each one separately.",
+            "Turn the feeling into specific words. \"It stabs\" or \"something heavy is pressing on it\" carries more than \"it hurts\".",
+            "Rate the intensity from 0 to 10. If it changes through the day — \"6 now, 3 in the morning\" — mention that too.",
+            "Write down what makes it worse and what eases it. Sitting, lying down, or after a meal are useful clues."
+          ],
+          "p2": [
+            "Mention medicines you take, recent injuries and other conditions. Appointments are short, so simply showing your notes helps."
+          ]
+        },
+        {
+          "h": "2. What pain words mean and how they differ",
+          "p": [
+            "The same \"it hurts\" can carry different information. The words below describe the sensation a patient feels; they do not point to a particular disease."
+          ],
+          "ul": [
+            "Stabbing — short and sharp, like a needle. It may appear for a moment when you breathe in.",
+            "Aching — deep, dull and continuous. Sometimes described as a dull soreness inside the bone.",
+            "Burning — hot and stinging; clothes brushing the skin can make it worse.",
+            "Squeezing or pressing — as if a band is tightened around you, or something heavy rests on you.",
+            "Throbbing — pain that beats in time with your pulse.",
+            "Numbness or tingling — less pain than a dulled, prickling feeling. It differs from having no feeling at all.",
+            "Stiffness — less pain than a hard-to-move, tight feeling."
+          ],
+          "p2": [
+            "If several words apply, describe them in order. A change such as \"it tingled at first, now it throbs\" is useful information too."
+          ]
+        },
+        {
+          "h": "3. Using a multilingual summary at hospitals and emergency rooms abroad",
+          "p": [
+            "When you see a clinician in another language, showing a written summary is more accurate than speaking. SympTalk can produce the summary in a language different from your input."
+          ],
+          "ul": [
+            "After recording, change \"Summary language\" on the summary screen to the local language.",
+            "Save it as a PNG image or PDF so you can show it without an internet connection.",
+            "Show the summary at reception first, and ask for an interpreter if you need one.",
+            "In an emergency department, tell the staff you have a summary. If you have trouble breathing, chest pain or reduced consciousness, say that first — before showing the summary."
+          ],
+          "p2": [
+            "Translations help understanding but do not replace confirming details with the clinician. It is best to write medicine names and allergies into the summary yourself."
+          ]
+        },
+        {
+          "h": "4. Frequently asked questions",
+          "faq": [
+            {
+              "q": "Does SympTalk diagnose me?",
+              "a": "No. SympTalk organizes what you choose so you can show it to a clinician. It does not guess a disease or recommend treatment."
+            },
+            {
+              "q": "Is my record saved?",
+              "a": "No. Everything is processed only in your browser and is never sent to a server. Closing the tab or refreshing clears it. Only the language choice is stored in your browser."
+            },
+            {
+              "q": "Do I need an account?",
+              "a": "No. You can use it without a name, phone number or email address."
+            },
+            {
+              "q": "Can I change the language of the summary?",
+              "a": "Yes. On the summary screen you can choose Korean, English, Simplified Chinese or Spanish."
+            },
+            {
+              "q": "Can I print it or keep a file?",
+              "a": "You can copy the text, save a PNG image, or print (save as PDF). In the print dialog, choose \"Save as PDF\" to keep a file."
+            },
+            {
+              "q": "Is it suitable for children?",
+              "a": "Please use it together with a guardian. It is not aimed primarily at children under 14."
+            },
+            {
+              "q": "What if my symptoms suddenly get worse?",
+              "a": "For emergencies such as trouble breathing, chest pain or reduced consciousness, do not use the app — call 119 or go to the nearest emergency department right away."
+            },
+            {
+              "q": "How should I show it to a clinician?",
+              "a": "Show the summary screen as it is, or print it and hand it over. It is organized by body area, which makes a good starting point for the conversation."
+            }
+          ]
+        },
+        {
+          "h": "5. Please remember",
+          "p": [
+            "SympTalk is not a medical device and does not diagnose, treat or prescribe. A summary is only a record of what the patient chose.",
+            "In an emergency, call 119 (Korea) · 911 (US) · 120 (China) · 112 (Spain/EU) or go to the nearest emergency department instead of using the app."
+          ]
+        }
+      ]
+    },
     about: {
       title: 'About SympTalk',
       updated: 'Effective: December 2, 2026',

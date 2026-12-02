@@ -13,7 +13,8 @@ SYMPTALK.ADS = {
   slots: {
     start: '0000000000',
     summary: '0000000000',
-    about: '0000000000'
+    about: '0000000000',
+    guide: '0000000000'
   }
 };
 

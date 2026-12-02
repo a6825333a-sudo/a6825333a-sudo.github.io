@@ -19,7 +19,9 @@
     questions: [],
     customs: [],
     summaryLang: 'same',
-    generatedAt: null
+    generatedAt: null,
+    listOpen: false,
+    nowPart: null
   };
 
   var ICON = {
@@ -117,6 +119,10 @@
       '<div class="info-card privacy"><h3>' + ICON.lock + esc(T.start.privacyTitle) + '</h3><p>' + esc(T.start.privacyText) + '</p></div>' +
       '<div class="info-card neutral"><h3>' + ICON.info + esc(T.start.notDiagTitle) + '</h3><p>' + esc(T.start.notDiagText) + '</p></div>' +
       '</div>' +
+      '<div class="guide-teaser">' +
+      '<div class="gt-text"><h3>' + esc(T.start.guideTitle) + '</h3><p>' + esc(T.start.guideText) + '</p></div>' +
+      '<a class="btn btn-soft gt-link" href="guide.html">' + esc(T.start.guideCta) + ICON.arrow + '</a>' +
+      '</div>' +
       '<div class="ad-slot" data-ad="start" id="ad-start"></div>' +
       '</div>';
   }
@@ -127,6 +133,15 @@
       return '<button class="chip chip-part" data-act="toggle-part" data-part="' + id + '">' +
         esc(partName(id)) + '<span class="chip-x" aria-hidden="true">×</span></button>';
     }).join('');
+    var viewParts = (ST.PARTS[state.view] || []);
+    var listChips = viewParts.map(function (p) {
+      var on = state.selected.indexOf(p.id) !== -1;
+      var done = on && isDone(state.records[p.id]);
+      return '<button class="part-pick' + (on ? ' is-on' : '') + (done ? ' is-done' : '') + '"' +
+        ' data-act="toggle-part" data-part="' + p.id + '" aria-pressed="' + on + '">' +
+        esc(partName(p.id)) + '</button>';
+    }).join('');
+    var nowName = state.nowPart ? partName(state.nowPart) : T.body.hoverHint;
     var legendLeft = state.view === 'front' ? T.body.myRight : T.body.myLeft;
     var legendRight = state.view === 'front' ? T.body.myLeft : T.body.myRight;
     return '<div class="wrap">' +
@@ -146,9 +161,20 @@
       '<button data-act="set-view" data-view="back" aria-pressed="' + (state.view === 'back') + '">' + esc(T.body.back) + '</button>' +
       '</div>' +
       '<div class="body-card">' +
+      '<div class="body-now' + (state.nowPart ? ' is-live' : '') + '" id="body-now" aria-live="polite">' +
+      '<span class="now-dot" aria-hidden="true"></span>' +
+      '<span id="body-now-name">' + esc(nowName) + '</span></div>' +
       '<div class="body-canvas">' + ST.buildBody(state.view) + '</div>' +
       '<div class="side-legend"><span>← ' + esc(legendLeft) + '</span><span>' + esc(legendRight) + ' →</span></div>' +
       '<p class="body-side-note">' + esc(state.view === 'front' ? T.body.sideNoteFront : T.body.sideNoteBack) + '</p>' +
+      '<div class="part-list">' +
+      '<button class="part-list-toggle" data-act="toggle-list" aria-expanded="' + (state.listOpen ? 'true' : 'false') + '" aria-controls="part-pick-list">' +
+      '<span class="plt-label">' + esc(T.body.listToggle) + '</span>' +
+      '<span class="plt-caret" aria-hidden="true">' + (state.listOpen ? '⌃' : '⌄') + '</span></button>' +
+      '<div class="part-pick-wrap" id="part-pick-list"' + (state.listOpen ? '' : ' hidden') + '>' +
+      '<p class="part-pick-note">' + esc(T.body.listNote) + '</p>' +
+      '<div class="part-pick-grid">' + listChips + '</div>' +
+      '</div></div>' +
       '</div>' +
       '<p class="body-hint">' + esc(T.body.tapHint) + '</p>' +
       '</div>' +
@@ -555,6 +581,38 @@
         if (isDone(state.records[id])) el.classList.add('is-done');
       }
     });
+    wireBodyHover();
+  }
+
+  function setNow(id) {
+    state.nowPart = id || null;
+    var name = document.getElementById('body-now-name');
+    var box = document.getElementById('body-now');
+    if (name) name.textContent = state.nowPart ? partName(state.nowPart) : t().body.hoverHint;
+    if (box) box.classList.toggle('is-live', !!state.nowPart);
+  }
+
+  function wireBodyHover() {
+    var canvas = document.querySelector('.body-canvas');
+    if (!canvas || canvas.getAttribute('data-wired') === '1') return;
+    canvas.setAttribute('data-wired', '1');
+    function regionOf(e) {
+      var el = e.target && e.target.closest ? e.target.closest('.region') : null;
+      return el ? el.getAttribute('data-part') : null;
+    }
+    canvas.addEventListener('pointerover', function (e) {
+      var id = regionOf(e);
+      if (id) setNow(id);
+    });
+    canvas.addEventListener('pointerleave', function () { setNow(null); });
+    canvas.addEventListener('focusin', function (e) {
+      var id = regionOf(e);
+      if (id) setNow(id);
+    });
+    canvas.addEventListener('touchstart', function (e) {
+      var id = regionOf(e);
+      if (id) setNow(id);
+    }, { passive: true });
   }
 
   function mountAds() {
@@ -636,9 +694,13 @@
       go('start');
     } else if (act === 'set-view') {
       state.view = el.getAttribute('data-view');
+      state.nowPart = null;
       render(true);
     } else if (act === 'toggle-part') {
       togglePart(el.getAttribute('data-part'));
+      render(true);
+    } else if (act === 'toggle-list') {
+      state.listOpen = !state.listOpen;
       render(true);
     } else if (act === 'start-detail') {
       startDetail();
@@ -733,6 +795,8 @@
       state.customs = [];
       state.summaryLang = 'same';
       state.generatedAt = null;
+      state.listOpen = false;
+      state.nowPart = null;
       state.screen = 'start';
       render();
     }

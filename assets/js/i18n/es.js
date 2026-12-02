@@ -19,6 +19,7 @@ window.I18N.es = {
     privacy: 'Privacidad',
     terms: 'Términos',
     disclaimer: 'Aviso médico',
+    guide: 'Guía de consulta',
     lang: 'Idioma',
     menu: 'Menú'
   },
@@ -61,7 +62,10 @@ window.I18N.es = {
     emergencyTitle: 'Una urgencia requiere urgencias, no esta app',
     emergency: 'Ante síntomas potencialmente graves como dificultad para respirar, dolor en el pecho o pérdida de conciencia, no use esta aplicación: llame al 112 o acuda a urgencias.',
     emergencyNumbers: 'España/UE 112 · Corea 119 · EE. UU. 911 · China 120',
-    startNote: 'Unos 3 minutos. Todo son opciones y puedes parar cuando quieras.'
+    startNote: 'Unos 3 minutos. Todo son opciones y puedes parar cuando quieras.',
+    guideTitle: 'Guía para preparar la consulta',
+    guideText: 'Consejos para describir síntomas, palabras del dolor, uso en el extranjero y preguntas frecuentes.',
+    guideCta: 'Ver la guía',
   },
   body: {
     title: '¿Dónde te sientes incómodo?',
@@ -75,6 +79,9 @@ window.I18N.es = {
     tipTitle: 'Cada zona tiene su propio registro',
     tipText: 'Aunque elijas varias zonas, la sensación, la intensidad y el tiempo se guardan por separado. Las zonas completadas se marcan en verde.',
     tapHint: 'Toca el mapa corporal para elegir una zona',
+    hoverHint: 'Pasa el dedo o el cursor para ver el nombre del área',
+    listToggle: 'Elegir de la lista de zonas',
+    listNote: 'Si te cuesta tocar el dibujo, elige las mismas zonas en esta lista.',
     selectedTitle: 'Zonas elegidas',
     selectedEmpty: 'Aún no has elegido ninguna zona. Toca el mapa corporal.',
     next: 'Registrar las zonas elegidas',
@@ -265,6 +272,106 @@ window.I18N.es = {
     note: 'Añade tu ID de editor de AdSense y aparecerá un anuncio aquí.'
   },
   docs: {
+    guide: {
+      "title": "Guía para preparar la consulta",
+      "updated": "Vigente: 2 de diciembre de 2026",
+      "intro": "Anotar los síntomas antes de la cita ayuda a aprovechar mejor una consulta breve. Esta página explica qué preparar antes de ir al médico, en qué se diferencian las palabras que describen el dolor, cómo usar un resumen multilingüe en el extranjero y responde preguntas frecuentes. SympTalk no es una herramienta de diagnóstico y este contenido no sustituye el consejo médico.",
+      "sections": [
+        {
+          "h": "1. Cinco consejos para describir los síntomas al médico",
+          "p": [
+            "Si la pregunta «¿dónde le duele y cómo?» le dejó sin palabras, preparar estos cinco puntos hace la conversación mucho más fácil."
+          ],
+          "ul": [
+            "Anote cuándo empezó. Decir «desde el martes por la noche», con fecha y hora, ayuda a seguir la evolución.",
+            "Señale la zona en un mapa corporal. Si le duelen varias zonas, registre cada una por separado.",
+            "Convierta la sensación en palabras concretas. «Es como un pinchazo» o «siento un peso encima» transmite más que «me duele».",
+            "Valore la intensidad de 0 a 10. Si cambia a lo largo del día —«6 ahora, 3 por la mañana»—, menciónelo también.",
+            "Anote qué lo empeora y qué lo alivia. Estar sentado, tumbado o después de comer son pistas útiles."
+          ],
+          "p2": [
+            "Mencione los medicamentos que toma, lesiones recientes y otras enfermedades. La consulta es corta, así que mostrar sus notas ya ayuda."
+          ]
+        },
+        {
+          "h": "2. Qué significan las palabras del dolor y en qué se diferencian",
+          "p": [
+            "El mismo «me duele» puede transmitir información distinta. Estas palabras describen la sensación que siente el paciente; no indican una enfermedad concreta."
+          ],
+          "ul": [
+            "Punzante — corto y agudo, como una aguja. A veces aparece un instante al inspirar.",
+            "Sordo — profundo, apagado y continuo. A veces se describe como un dolor dentro del hueso.",
+            "Ardiente o quemante — caliente y con escozor; la ropa al rozar puede empeorarlo.",
+            "Opresivo o constrictivo — como si apretaran una banda o apoyaran algo pesado.",
+            "Pulsátil — duele al ritmo del pulso.",
+            "Adormecimiento u hormigueo — más que dolor, una sensación apagada y cosquilleo. No es lo mismo que no sentir nada.",
+            "Rigidez — más que dolor, una sensación de dureza que dificulta el movimiento."
+          ],
+          "p2": [
+            "Si se combinan varias, descríbalas en orden. Un cambio como «al principio era hormigueo y ahora es pulsátil» también es información útil."
+          ]
+        },
+        {
+          "h": "3. Usar un resumen multilingüe en hospitales y urgencias en el extranjero",
+          "p": [
+            "Cuando se atiende en otro idioma, mostrar un resumen escrito es más preciso que hablar. SympTalk puede generar el resumen en un idioma distinto al de la entrada."
+          ],
+          "ul": [
+            "Al terminar, cambie «Idioma del resumen» en la pantalla de resumen al idioma del país.",
+            "Guárdelo como imagen PNG o PDF para poder mostrarlo sin conexión.",
+            "En recepción, muestre primero el resumen y pida intérprete si lo necesita.",
+            "En urgencias, avise al personal de que tiene un resumen. Si tiene dificultad para respirar, dolor en el pecho o pérdida de conciencia, dígalo antes que el resumen."
+          ],
+          "p2": [
+            "La traducción ayuda a entender, pero no sustituye la confirmación directa con el personal sanitario. Conviene escribir a mano los nombres de los medicamentos y las alergias."
+          ]
+        },
+        {
+          "h": "4. Preguntas frecuentes",
+          "faq": [
+            {
+              "q": "¿SympTalk me diagnostica?",
+              "a": "No. SympTalk organiza lo que usted elige para mostrarlo al personal sanitario. No supone una enfermedad ni recomienda tratamiento."
+            },
+            {
+              "q": "¿Se guarda mi registro?",
+              "a": "No. Todo se procesa solo en su navegador y nunca se envía a un servidor. Al cerrar la pestaña o actualizar, se borra. Solo se guarda el idioma elegido."
+            },
+            {
+              "q": "¿Necesito una cuenta?",
+              "a": "No. Puede usarlo sin nombre, teléfono ni correo electrónico."
+            },
+            {
+              "q": "¿Puedo cambiar el idioma del resumen?",
+              "a": "Sí. En la pantalla de resumen puede elegir coreano, inglés, chino simplificado o español."
+            },
+            {
+              "q": "¿Puedo imprimirlo o guardar un archivo?",
+              "a": "Puede copiar el texto, guardar una imagen PNG o imprimir (guardar como PDF). En el diálogo de impresión elija «Guardar como PDF»."
+            },
+            {
+              "q": "¿Es apto para niños?",
+              "a": "Úselo junto con un tutor. No está dirigido principalmente a menores de 14 años."
+            },
+            {
+              "q": "¿Y si los síntomas empeoran de repente?",
+              "a": "Ante una urgencia como dificultad para respirar, dolor en el pecho o pérdida de conciencia, no use la aplicación: llame al 119 o acuda de inmediato a urgencias."
+            },
+            {
+              "q": "¿Cómo se lo muestro al personal sanitario?",
+              "a": "Muestre la pantalla del resumen tal cual, o imprímala y entréguela. Está organizado por zonas, lo que facilita iniciar la conversación."
+            }
+          ]
+        },
+        {
+          "h": "5. Tenga en cuenta",
+          "p": [
+            "SympTalk no es un dispositivo médico y no diagnostica, trata ni receta. El resumen es solo un registro de lo que el paciente eligió.",
+            "En una urgencia, no use la aplicación: llame al 119 (Corea) · 911 (EE. UU.) · 120 (China) · 112 (España/UE) o acuda al servicio de urgencias más cercano."
+          ]
+        }
+      ]
+    },
     about: {
       title: 'Acerca de SympTalk',
       updated: 'Vigente desde: 2 de diciembre de 2026',

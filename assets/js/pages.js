@@ -22,6 +22,11 @@
       if (s.ul && s.ul.length) {
         html += '<ul>' + s.ul.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>';
       }
+      if (s.faq && s.faq.length) {
+        html += '<dl class="faq">' + s.faq.map(function (f) {
+          return '<div class="faq-item"><dt>' + esc(f.q) + '</dt><dd>' + esc(f.a) + '</dd></div>';
+        }).join('') + '</dl>';
+      }
       return html;
     }).join('');
   }
@@ -67,8 +72,8 @@
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', doc.intro);
 
-    var ad = document.getElementById('ad-about');
-    if (ad) ST.mountAd(ad, lang, 'about');
+    var ad = document.getElementById('ad-' + page);
+    if (ad) ST.mountAd(ad, lang, page === 'guide' ? 'guide' : 'about');
   }
 
   function render() {
