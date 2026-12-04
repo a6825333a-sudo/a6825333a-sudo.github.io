@@ -13,6 +13,12 @@ window.I18N.en = {
     sub: '',
     tagline: 'Describe symptoms clearly, get care precisely'
   },
+  creator: {
+    eyebrow: 'Made by EROUN',
+    title: 'EROUN',
+    tagline: 'An IP creative lab that makes the world better',
+    desc: 'EROUN planned and built SympTalk. We share it as a free tool with accessibility and care at its centre, so anyone can use it without hesitation.'
+  },
   nav: {
     app: 'Symptom notes',
     about: 'About',
@@ -341,7 +347,8 @@ window.I18N.en = {
     desc: 'SympTalk is not a medical device and does not diagnose. Your notes are processed only in your browser.',
     emergency: 'Emergency: 911 / ER',
     copyright: '© 2026 SympTalk. All rights reserved.',
-    links: 'Links'
+    links: 'Links',
+    creator: 'Made by EROUN'
   },
   ads: {
     label: 'Ad',

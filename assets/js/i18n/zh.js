@@ -13,6 +13,12 @@ window.I18N.zh = {
     sub: '',
     tagline: '把症状说清楚，让就诊更准确'
   },
+  creator: {
+    eyebrow: 'Made by EROUN',
+    title: 'EROUN',
+    tagline: '让世界更美好的 IP 创意工作室 EROUN',
+    desc: 'SympTalk 由 EROUN 策划并开发。我们把它作为任何人都能轻松使用的免费工具发布，始终以易用与体贴为出发点。'
+  },
   nav: {
     app: '症状记录',
     about: '服务介绍',
@@ -341,7 +347,8 @@ window.I18N.zh = {
     desc: 'SympTalk 不是医疗设备，也不进行诊断。记录只在浏览器内处理。',
     emergency: '紧急情况：120 / 急诊',
     copyright: '© 2026 SympTalk. All rights reserved.',
-    links: '链接'
+    links: '链接',
+    creator: 'Made by EROUN'
   },
   ads: {
     label: '广告',

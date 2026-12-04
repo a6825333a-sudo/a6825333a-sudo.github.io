@@ -679,6 +679,21 @@ input[type="range"].slider::-moz-range-thumb {
 .doc-cta { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
 .doc-cta .btn { flex: 1; min-width: 180px; }
 
+/* maker credit — about page */
+.creator-card {
+  margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: linear-gradient(155deg, var(--primary-soft), #fff 78%);
+}
+.creator-eyebrow {
+  font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--primary); margin: 0;
+}
+.creator-card h2.creator-title {
+  margin: 6px 0 0; padding: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
+}
+.creator-card .creator-tagline { font-size: .88rem; font-weight: 700; color: var(--primary-dark); margin-top: 4px; line-height: 1.55; }
+.creator-card .creator-desc { font-size: .85rem; color: var(--ink-2); margin-top: 8px; line-height: 1.7; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line); background: #fff; margin-top: 30px;
@@ -694,6 +709,12 @@ input[type="range"].slider::-moz-range-thumb {
 .footer-emergency { font-size: .78rem; color: var(--warn); font-weight: 700; margin-top: 10px; }
 .footer-contact { font-size: .78rem; margin-top: 6px; }
 .footer-contact a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 2px; }
+.footer-creator {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-dark);
+  font-size: .74rem; font-weight: 700; letter-spacing: .04em;
+}
 .footer-bottom {
   margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
   font-size: .74rem; color: #92a9b2; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between;

@@ -13,6 +13,12 @@ window.I18N.es = {
     sub: '',
     tagline: 'Síntomas claros, mejor consulta'
   },
+  creator: {
+    eyebrow: 'Made by EROUN',
+    title: 'EROUN',
+    tagline: 'Un laboratorio creativo de IP que hace un mundo mejor',
+    desc: 'EROUN ideó y desarrolló SympTalk. Lo publicamos como una herramienta gratuita con la accesibilidad y el cuidado en el centro, para que cualquiera pueda usarla sin dudar.'
+  },
   nav: {
     app: 'Registro de síntomas',
     about: 'Acerca de',
@@ -341,7 +347,8 @@ window.I18N.es = {
     desc: 'SympTalk no es un dispositivo médico y no diagnostica. Tus notas se procesan solo en tu navegador.',
     emergency: 'Urgencias: 112 / urgencias',
     copyright: '© 2026 SympTalk. Todos los derechos reservados.',
-    links: 'Enlaces'
+    links: 'Enlaces',
+    creator: 'Made by EROUN'
   },
   ads: {
     label: 'Anuncio',

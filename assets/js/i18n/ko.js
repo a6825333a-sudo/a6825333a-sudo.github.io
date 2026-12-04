@@ -13,6 +13,12 @@ window.I18N.ko = {
     sub: '심프톡',
     tagline: '증상을 말로, 진료는 더 정확하게'
   },
+  creator: {
+    eyebrow: 'Made by EROUN',
+    title: 'EROUN (이로운)',
+    tagline: '세상을 이롭게 만드는 IP 크리에이티브 랩 EROUN',
+    desc: 'SympTalk는 EROUN이 기획하고 만들었습니다. 누구나 부담 없이 쓸 수 있도록 접근성과 배려를 중심에 둔 무료 도구로 선보입니다.'
+  },
   nav: {
     app: '증상 기록',
     about: '서비스 소개',
@@ -341,7 +347,8 @@ window.I18N.ko = {
     desc: 'SympTalk는 증상을 진단하는 의료기기가 아닙니다. 기록은 브라우저 안에서만 처리됩니다.',
     emergency: '응급 상황: 119 / 응급실',
     copyright: '© 2026 SympTalk. All rights reserved.',
-    links: '바로가기'
+    links: '바로가기',
+    creator: 'Made by EROUN'
   },
   ads: {
     label: '광고',
