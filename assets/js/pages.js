@@ -71,9 +71,6 @@
     document.title = doc.title + ' · SympTalk';
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', doc.intro);
-
-    var ad = document.getElementById('ad-' + page);
-    if (ad) ST.mountAd(ad, lang, page === 'guide' ? 'guide' : 'about');
   }
 
   function render() {

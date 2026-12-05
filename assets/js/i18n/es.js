@@ -44,7 +44,6 @@ window.I18N.es = {
     edit: 'Editar',
     editParts: 'Añadir o editar zonas',
     restart: 'Nuevo registro',
-    ad: 'Anuncio',
     part: 'Zona',
     step: 'Paso',
     of: '/',
@@ -350,11 +349,6 @@ window.I18N.es = {
     links: 'Enlaces',
     creator: 'Made by EROUN'
   },
-  ads: {
-    label: 'Anuncio',
-    placeholder: 'Espacio publicitario de Google',
-    note: 'Añade tu ID de editor de AdSense y aparecerá un anuncio aquí.'
-  },
   docs: {
     guide: {
       "title": "Guía para preparar la consulta",
@@ -516,7 +510,7 @@ window.I18N.es = {
     },
     privacy: {
       title: 'Política de privacidad',
-      updated: 'Vigente desde: 2 de diciembre de 2026',
+      updated: 'Vigente desde: 5 de diciembre de 2026',
       intro: 'SympTalk no envía tu información de salud a un servidor. Esta política explica qué se procesa y cómo.',
       sections: [
         {
@@ -534,19 +528,17 @@ window.I18N.es = {
           ]
         },
         {
-          h: '3. Cookies y publicidad',
+          h: '3. Cookies y almacenamiento local',
           p: [
-            'SympTalk es gratuito y puede mostrar anuncios de Google AdSense.',
-            'Los proveedores externos, incluido Google, pueden usar cookies para mostrar anuncios basados en tus visitas previas a este u otros sitios web.',
-            'El uso de cookies publicitarias por parte de Google te permite desactivar la publicidad personalizada en la Configuración de anuncios de Google (https://adssettings.google.com). También puedes desactivar la publicidad personalizada de proveedores externos en www.aboutads.info.',
-            'Consulta la Política de privacidad de Google (https://policies.google.com/privacy) para saber cómo trata los datos.',
-            'Tus notas de síntomas nunca se comparten con los anunciantes.'
+            'SympTalk es gratuito, sin registro y sin publicidad. El sitio no carga anuncios ni scripts de seguimiento.',
+            'Solo se usa el almacenamiento local de tu navegador para recordar el idioma elegido. Ese valor no es información personal y puedes borrarlo cuando quieras en la configuración del navegador.',
+            'Las notas de síntomas nunca se guardan en cookies ni en el almacenamiento local.'
           ]
         },
         {
           h: '4. Cesión a terceros',
           p: [
-            'No vendemos ni cedemos tu información a terceros salvo cuando la ley lo exija. Las cookies publicitarias descritas las gestionan directamente Google y otros proveedores.'
+            'No vendemos ni cedemos tu información a terceros salvo cuando la ley lo exija.'
           ]
         },
         {
@@ -558,7 +550,7 @@ window.I18N.es = {
         {
           h: '6. Tus opciones',
           p: [
-            'Puedes borrar el idioma guardado desde los datos de sitio del navegador en cualquier momento. Puedes desactivar la publicidad personalizada en la Configuración de anuncios de Google.'
+            'Puedes borrar el idioma guardado desde los datos de sitio del navegador en cualquier momento.'
           ]
         },
         {
@@ -590,7 +582,7 @@ window.I18N.es = {
     },
     terms: {
       title: 'Términos de uso',
-      updated: 'Vigente desde: 2 de diciembre de 2026',
+      updated: 'Vigente desde: 5 de diciembre de 2026',
       intro: 'Estos términos regulan el uso del sitio y del servicio SympTalk. Al usar el servicio, aceptas lo siguiente.',
       sections: [
         {
@@ -627,9 +619,9 @@ window.I18N.es = {
           p: ['Los derechos sobre el diseño, código, textos y marcas del Servicio pertenecen al operador o a sus legítimos titulares. No puedes usarlos más allá de lo permitido en estos términos.']
         },
         {
-          h: '6. Publicidad y enlaces de terceros',
+          h: '6. Enlaces externos',
           p: [
-            'El Servicio puede incluir publicidad de terceros, como Google AdSense. Los anuncios los proporcionan los proveedores y no somos responsables de su contenido ni de los sitios externos a los que se acceda a través de ellos.'
+            'El Servicio puede incluir enlaces a sitios externos que no gestionamos. No somos responsables de su contenido ni del tratamiento de datos personales que realicen.'
           ]
         },
         {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://a6825333a-sudo.github.io/sitemap.xml
+Sitemap: https://symptalk.github.io/sitemap.xml

@@ -149,7 +149,6 @@
       '<div class="gt-text"><h3>' + esc(T.start.guideTitle) + '</h3><p>' + esc(T.start.guideText) + '</p></div>' +
       '<a class="btn btn-soft gt-link" href="guide.html">' + esc(T.start.guideCta) + ICON.arrow + '</a>' +
       '</div>' +
-      '<div class="ad-slot" data-ad="start" id="ad-start"></div>' +
       '</div>';
   }
 
@@ -572,7 +571,6 @@
       '<button class="btn btn-soft" data-act="print">' + ICON.print + esc(T.summary.print) + '</button>' +
       '</div>' +
       '<p class="print-hint no-print">' + esc(T.summary.printHint) + '</p>' +
-      '<div class="ad-slot no-print" data-ad="summary" id="ad-summary"></div>' +
       '<div class="summary-footer-note">' + esc(TS.summary.disclaimer) +
       '<span class="em">' + esc(TS.summary.emergency) + '</span></div>' +
       '<div class="summary-actions-row no-print">' +
@@ -680,7 +678,6 @@
     if (state.screen === 'body') { decorateBody(); decorateZoom(); }
     document.documentElement.classList.toggle('zoom-open', !!state.zoom);
     renderChrome();
-    mountAds();
     if (!keepScroll) window.scrollTo(0, 0);
   }
 
@@ -805,11 +802,6 @@
     var box = document.getElementById('zoom-now');
     if (name) name.textContent = state.zoomNow ? partName(state.zoomNow) : t().zoom.nowHint;
     if (box) box.classList.toggle('is-live', !!state.zoomNow);
-  }
-
-  function mountAds() {
-    var el = document.querySelector('#app [data-ad]');
-    if (el) ST.mountAd(el, state.lang, el.getAttribute('data-ad'));
   }
 
   function setLang(lang) {

@@ -44,7 +44,6 @@ window.I18N.en = {
     edit: 'Edit',
     editParts: 'Add or edit areas',
     restart: 'Start a new note',
-    ad: 'Ad',
     part: 'Area',
     step: 'Step',
     of: '/',
@@ -350,11 +349,6 @@ window.I18N.en = {
     links: 'Links',
     creator: 'Made by EROUN'
   },
-  ads: {
-    label: 'Ad',
-    placeholder: 'Google ad space',
-    note: 'Add your AdSense publisher ID and an ad will appear here.'
-  },
   docs: {
     guide: {
       "title": "Visit preparation guide",
@@ -516,7 +510,7 @@ window.I18N.en = {
     },
     privacy: {
       title: 'Privacy Policy',
-      updated: 'Effective: December 2, 2026',
+      updated: 'Effective: December 5, 2026',
       intro: 'SympTalk does not send your health information to a server. This policy explains what is processed and how.',
       sections: [
         {
@@ -534,19 +528,17 @@ window.I18N.en = {
           ]
         },
         {
-          h: '3. Cookies and advertising',
+          h: '3. Cookies and local storage',
           p: [
-            'SympTalk is free to use and may display Google AdSense ads.',
-            'Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this or other websites.',
-            'Google\'s use of advertising cookies enables you to opt out of personalized advertising in Google Ad Settings (https://adssettings.google.com). You can also opt out of third-party vendors\' personalized advertising at www.aboutads.info.',
-            'See Google\'s Privacy Policy (https://policies.google.com/privacy) for how Google handles data.',
-            'Your symptom notes themselves are never shared with advertisers.'
+            'SympTalk is free to use, with no sign-up and no advertising. The site does not load ad or tracking scripts.',
+            'Your browser\'s local storage is used only to remember your language choice. That value is not personal information and you can clear it at any time in your browser settings.',
+            'Symptom notes are never stored in cookies or local storage.'
           ]
         },
         {
           h: '4. Sharing with third parties',
           p: [
-            'We do not sell or share your information with third parties except where required by law. The advertising cookies described above are operated directly by Google and other vendors.'
+            'We do not sell or share your information with third parties except where required by law.'
           ]
         },
         {
@@ -558,7 +550,7 @@ window.I18N.en = {
         {
           h: '6. Your choices',
           p: [
-            'You can clear the saved language setting through your browser\'s site-data settings at any time. You can opt out of personalized ads in Google Ad Settings.'
+            'You can clear the saved language setting through your browser\'s site-data settings at any time.'
           ]
         },
         {
@@ -590,7 +582,7 @@ window.I18N.en = {
     },
     terms: {
       title: 'Terms of Use',
-      updated: 'Effective: December 2, 2026',
+      updated: 'Effective: December 5, 2026',
       intro: 'These terms govern your use of the SympTalk website and service. By using the service, you agree to them.',
       sections: [
         {
@@ -627,9 +619,9 @@ window.I18N.en = {
           p: ['Rights in the Service\'s design, code, text and trademarks belong to the operator or their rightful owners. You may not use them beyond what these terms permit.']
         },
         {
-          h: '6. Advertising and third-party links',
+          h: '6. External links',
           p: [
-            'The Service may include third-party advertising such as Google AdSense. Ads are provided by the vendors, and we are not responsible for their content or for external sites reached through them.'
+            'The Service may contain links to external sites we do not operate. We are not responsible for their content or for how they handle personal information.'
           ]
         },
         {

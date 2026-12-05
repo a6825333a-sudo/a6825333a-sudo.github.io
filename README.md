@@ -6,9 +6,9 @@
 - 입력 언어와 **다른 언어로 요약서 출력** 가능 (외국인·해외 진료용)
 - 부위마다 **독립 기록** (감각 · 비교 · 강도 · 시간 · 요인 · 일상 영향)
 - 진단 도구가 아니며, **모든 기록은 브라우저 안에서만** 처리됩니다 (서버 전송 없음)
-- Google AdSense 승인을 고려한 정식 사이트 구조 (소개/개인정보/약관/면책 페이지 + 광고 슬롯)
+- 광고 없는 무료 서비스 (AdSense 등 광고·추적 스크립트 없음)
 
-**배포 주소:** https://a6825333a-sudo.github.io/ (GitHub Pages, `main` 브랜치 루트)
+**배포 주소:** https://symptalk.github.io/ (GitHub Pages, `main` 브랜치 루트)
 
 ---
 
@@ -19,10 +19,10 @@ symptalk/
 ├── index.html              앱 본체 (시작 → 부위 선택 → 기록 → 요약)
 ├── about.html               서비스 소개
 ├── guide.html               진료 준비 가이드 + FAQ (4개 국어)
-├── privacy.html             개인정보처리방침 (AdSense 쿠키 안내 포함)
+├── privacy.html             개인정보처리방침 (쿠키·로컬 저장소 안내)
 ├── terms.html               이용약관
 ├── disclaimer.html          의료 면책 고지
-├── ads.txt                  AdSense 게시자 확인 파일 (게시자 ID 발급 전까지 레코드 보류)
+├── ads.txt                  (2026-12-05 삭제 — 광고를 게재하지 않습니다)
 ├── robots.txt               검색 로봇 안내 (배포 도메인 반영됨)
 ├── sitemap.xml              사이트맵 (배포 도메인 반영됨)
 ├── tools/make_og_card.py    OG 공유 카드(1200×630) 생성 스크립트
@@ -37,7 +37,6 @@ symptalk/
 │       ├── body-map.js      전신 도식 SVG 생성 (연속 실루엣 + 6개 Zone 그룹)
 │       ├── zoom-map.js      8개 확대 뷰 SVG 생성 (머리 정면/측면/후면, 몸통 앞/뒤, 팔, 다리 앞/뒤)
 │       ├── export.js        PNG 이미지 생성(Canvas), 텍스트 복사
-│       ├── ads.js           AdSense 설정 및 광고 슬롯
 │       ├── pages.js         소개/약관 류 페이지 렌더링
 │       └── app.js           앱 화면 흐름 전체
 └── preview/                 검증용 미리보기 스크린샷
@@ -87,58 +86,14 @@ python3 -m http.server 8080
 
 ---
 
-## 4. Google AdSense 붙이기 (수익화)
+## 4. 광고 정책 — 광고를 넣지 않습니다
 
-### 4-1. 게시자 ID 넣는 곳 — `assets/js/ads.js`
+2026-12-05부터 SympTalk는 **광고 없는 무료 서비스**입니다.
 
-파일 맨 위를 아래처럼 바꾸면 광고가 실제로 나옵니다.
-
-```js
-SYMPTALK.ADS = {
-  client: 'ca-pub-1234567890123456',   // ← 내 AdSense 게시자 ID
-  slots: {
-    start:   '1234567890',             // 시작 화면 하단 광고 단위 ID
-    summary: '1234567890',             // 요약 화면 하단 광고 단위 ID
-    about:   '1234567890'              // 소개 페이지 광고 단위 ID
-  }
-};
-```
-
-- 지금은 `client` 가 빈 문자열이라 **광고 자리에 점선 안내 박스**만 보이고, Google 스크립트는 전혀 로드되지 않습니다. (미리보기용)
-- 실제 ID를 넣으면 `adsbygoogle.js` 스크립트가 자동으로 로드되고 광고가 표시됩니다.
-- 광고 단위 ID는 AdSense → **광고 → 광고 단위별** 에서 새로 만들면 확인할 수 있습니다. (숫자 10자리)
-
-### 4-2. `ads.txt` 도 같이 바꿔 주세요
-
-`ads.txt`에는 자리표시자 레코드가 **주석으로 보류**되어 있습니다. 게시자 ID를 받은 뒤 주석을 풀고 아래 한 줄만 남기면 됩니다.
-
-```
-google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
-```
-
-`pub-...` 부분만 내 게시자 ID로 바꾸면 됩니다. (사이트 루트에 있어야 함)
-
-### 4-3. 광고가 들어가는 위치
-
-| 위치 | 파일/화면 | 비고 |
-|---|---|---|
-| 시작 화면 하단 | `assets/js/app.js`의 `renderStart()` 안 `data-ad="start"` | 첫 화면 맨 아래, 콘텐츠를 가리지 않음 |
-| 요약 결과 하단 | `assets/js/app.js`의 `renderSummary()` 안 `data-ad="summary"` | 요약문 아래, 버튼과 분리 |
-| 소개 페이지 | `about.html`의 `id="ad-about"` | 본문 아래 |
-
-> 광고를 넣거나 빼고 싶으면 위 `data-ad` 값을 `ads.js`의 `slots` 키와 맞춰 주세요.
-
-입력 흐름 중간에는 **팝업·전면광고를 넣지 않았습니다.** (AdSense 정책상 권장되는 배치)
-
-### 4-4. 승인 확률을 높이는 팁
-
-1. **콘텐츠가 충분해야 합니다.** 소개/개인정보/약관/면책 페이지를 실제 서비스에 맞게 채워 두세요. (이미 4개 국어로 작성되어 있습니다)
-2. **개인정보처리방침에 광고 쿠키 안내**가 있어야 합니다. → 이미 포함되어 있습니다.
-3. 사이트를 배포한 뒤 **Search Console**에 사이트맵(`https://내도메인/sitemap.xml`)을 제출하면 검토가 빨라집니다.
-4. 승인 전에는 광고 코드를 실제로 넣지 않아도 됩니다. 승인 후 `ads.js`의 ID만 바꾸면 바로 적용됩니다.
-5. `ads.txt`는 배포 도메인 루트에서 `https://내도메인/ads.txt` 로 열려야 합니다.
-6. 유럽(EU/EEA) 방문자가 많다면 AdSense → **개인정보 보호 및 메시지**에서 Google 인증 동의 관리 플랫폼(CMP) 메시지를 켜 두세요. (GDPR 동의 배너)
-7. 애드센스 승인 전에는 `ads.js`의 ID를 바꾸지 않아도 됩니다. 승인 후 ID만 넣으면 광고가 바로 나옵니다.
+- Google AdSense 관련 코드(`assets/js/ads.js`), `ads.txt`, 광고 슬롯 HTML/CSS를 모두 제거했습니다.
+- 개인정보처리방침·이용약관·4개 국어 문구에서도 광고/광고 쿠키 안내를 없애고, 실제 동작(로컬 저장소만 사용)에 맞게 정리했습니다.
+- 다시 광고를 붙이려면 AdSense 승인 후 새로 스크립트를 만들고 정책 페이지에 광고 쿠키 안내를 다시 넣어야 합니다. (승인 전 광고 코드 삽입은 정책 위반 위험이 있습니다)
+- Google Search Console 소유권 인증(`google-site-verification`), `sitemap.xml`, `robots.txt`는 검색 노출용이므로 그대로 유지합니다.
 
 ---
 
@@ -146,14 +101,13 @@ google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 
 | 바꿀 값 | 위치 | 설명 |
 |---|---|---|
-| ~~`YOUR_DOMAIN`~~ | `index.html`, `about.html`, `privacy.html`, `terms.html`, `disclaimer.html`의 `<link rel="canonical">`, `og:url` | **반영 완료** — `https://a6825333a-sudo.github.io/` |
-| ~~`YOUR_DOMAIN`~~ | `robots.txt`, `sitemap.xml` | **반영 완료** — `https://a6825333a-sudo.github.io/sitemap.xml` |
+| ~~`YOUR_DOMAIN`~~ | `index.html`, `about.html`, `privacy.html`, `terms.html`, `disclaimer.html`의 `<link rel="canonical">`, `og:url` | **반영 완료** — `https://symptalk.github.io/` |
+| ~~`YOUR_DOMAIN`~~ | `robots.txt`, `sitemap.xml` | **반영 완료** — `https://symptalk.github.io/sitemap.xml` |
 | ~~OG 이미지 없음~~ | `assets/img/og-card.png` (1200×630) + 6개 페이지 `og:image`·`twitter:image` | **반영 완료** — `tools/make_og_card.py`로 재생성 |
 | ~~구글 서치콘솔 확인~~ | `index.html` `<head>`의 `google-site-verification` | **반영 완료** — 소유권 확인 메타태그 삽입 |
 | ~~`hello@symptalk.app`~~ | `assets/js/i18n/*.js`, 법적 페이지 HTML, 푸터 | **반영 완료** — `symptalk.official@gmail.com` (Google 공식 서비스 계정) |
-| AdSense ID | `assets/js/ads.js`, `ads.txt` | 위 4번 항목 참고 |
 
-> 커스텀 도메인을 연결하면 위 `a6825333a-sudo.github.io` 주소도 함께 바꿔 주세요.
+> 커스텀 도메인을 연결하면 위 `symptalk.github.io` 주소도 함께 바꿔 주세요.
 
 ---
 
@@ -198,7 +152,7 @@ google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 - 부위별로 분리된 카드 + 작성 날짜/시각
 - 의사에게 물어볼 질문 5종 추천 + 직접 입력(여러 개 추가 가능)
 - **텍스트 복사**, **PNG 이미지 저장**(Canvas, 4개 국어 줄바꿈 처리), **인쇄/PDF**
-- 인쇄 시 내비게이션·광고·버튼은 숨기고 진료 요약만 깔끔하게 출력
+- 인쇄 시 내비게이션·버튼은 숨기고 진료 요약만 깔끔하게 출력
 - 요약 언어를 입력 언어와 별도로 선택 가능
 - 요약 카드의 **수정** 버튼으로 해당 부위 기록을 바로 고치거나, 부위를 추가·삭제 가능
 
@@ -208,7 +162,16 @@ google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 
 ---
 
-## 7. 검증 결과 (2026-12-02, Chromium)
+## 7. 검증 결과 (2026-12-05 — 광고 제거 · @eroun_office 링크 · 새 도메인)
+
+- `tools/verify_release.py`: 6개 페이지 × 4개 언어 = 24개 뷰에서 콘솔/페이지 에러 0, 광고 흔적(`data-ad`/`.ad-slot`/`adsbygoogle`/`ads.js`) 0, 푸터 `Made by EROUN @eroun_office` 링크 정상, 소개 페이지 카드 링크 정상, canonical 호스트 `symptalk.github.io`, Search Console 메타 유지 확인
+- `/ads.txt`, `/assets/js/ads.js` → 404 확인
+- 앱 흐름: 시작 → 머리·목 존 확대 → 정수리 선택 → 6단계 기록 → 진료용 요약 생성까지 클릭 검증, 에러 0
+- 언어 전환(ko/en/zh/es) 앱 안에서 정상 동작
+- `tools/check_eroun_credit.py`: 48개 뷰(데스크톱/모바일 × 6페이지 × 4개 언어) 문제 없음
+- 스크린샷: `preview/live-home-desktop.png`, `live-zoom-head.png`, `live-body-selected.png`, `live-summary.png`, `live-about-creator-card.png`, `live-footer.png`, `live-footer-mobile.png`, `live-home-mobile.png`
+
+## 8. 검증 결과 (2026-12-02, Chromium)
 
 - 데스크톱(1280×900) / 모바일(390×844)에서 전체 흐름 직접 클릭 검증
 - 4개 국어 전환: 앱 화면 · 부위명 · 감각 15종 · 비교 4쌍 · 선택지 · 질문 · 요약 · 법적 페이지 전부 확인
